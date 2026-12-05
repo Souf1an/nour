@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "title": "NOUR — Essentiels modernes",
+    "description": "Des essentiels modernes coupés entre Casablanca et Paris. Lin, laine et lumière — des vêtements pensés pour durer au-delà des saisons."
+  },
+  "a11y": {
+    "skipToContent": "Aller au contenu",
+    "primaryNav": "Navigation principale",
+    "footerNav": "Navigation du pied de page",
+    "home": "NOUR — accueil"
+  },
+  "header": {
+    "announcement": "Livraison offerte au Maroc dès {amount} d’achat",
+    "menu": "Menu",
+    "closeMenu": "Fermer le menu",
+    "search": "Rechercher",
+    "account": "Compte",
+    "bag": "Panier",
+    "bagCount": "Panier, {count, plural, =0 {vide} one {# article} other {# articles}}"
+  },
+  "nav": {
+    "newIn": "Nouveautés",
+    "shopAll": "Tout voir",
+    "outerwear": "Manteaux & vestes",
+    "knitwear": "Maille",
+    "shirts": "Chemises",
+    "trousers": "Pantalons",
+    "accessories": "Accessoires"
+  },
+  "switchers": {
+    "language": "Langue",
+    "currency": "Devise",
+    "currencyNames": {
+      "MAD": "Dirham marocain",
+      "EUR": "Euro",
+      "USD": "Dollar américain"
+    }
+  },
+  "home": {
+    "heroEyebrow": "Automne–Hiver 2026",
+    "heroTitle": "Lumière, ligne et lin.",
+    "heroBody": "Une garde-robe d’essentiels discrets, coupés entre Casablanca et Paris dans des fibres naturelles qui s’adoucissent à chaque port.",
+    "heroCta": "Découvrir la collection",
+    "heroImageCaption": "Les images de campagne arrivent avec le catalogue.",
+    "categoriesTitle": "Acheter par catégorie",
+    "statement": "Nous fabriquons moins, et nous fabriquons pour durer — des pièces choisies pour leur matière, leur coupe et la lumière qu’elles retiennent.",
+    "values": {
+      "fibresTitle": "Fibres naturelles",
+      "fibresBody": "Lin, laine, coton et soie, issus de filatures que nous connaissons par leur nom.",
+      "runsTitle": "Petites séries",
+      "runsBody": "Produites en quantités limitées pour éviter les surplus et le gaspillage.",
+      "deliveryTitle": "Livré avec soin",
+      "deliveryBody": "Paiement par carte ou à la livraison partout au Maroc, envoi suivi dans le monde entier."
+    }
+  },
+  "footer": {
+    "tagline": "Essentiels modernes, coupés entre Casablanca et Paris.",
+    "shop": "Boutique",
+    "help": "Aide",
+    "house": "La maison",
+    "shipping": "Livraison",
+    "returns": "Retours & échanges",
+    "sizeGuide": "Guide des tailles",
+    "contact": "Contact",
+    "story": "Notre histoire",
+    "materials": "Matières & entretien",
+    "preferences": "Préférences",
+    "rights": "© {year} NOUR. Projet de portfolio — boutique fictive."
+  },
+  "notFound": {
+    "eyebrow": "Erreur 404",
+    "title": "Cette page s’est égarée.",
+    "body": "La page que vous cherchez n’existe pas ou a été déplacée.",
+    "cta": "Retour à l’accueil"
+  },
+  "error": {
+    "title": "Une erreur est survenue.",
+    "body": "Veuillez réessayer. Si le problème persiste, revenez dans un instant.",
+    "retry": "Réessayer"
+  }
+}

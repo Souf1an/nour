@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "title": "NOUR — Modern essentials",
+    "description": "Modern essentials cut between Casablanca and Paris. Linen, wool and light — considered clothing made to outlast seasons."
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "primaryNav": "Main navigation",
+    "footerNav": "Footer navigation",
+    "home": "NOUR — home"
+  },
+  "header": {
+    "announcement": "Free delivery in Morocco on orders over {amount}",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "search": "Search",
+    "account": "Account",
+    "bag": "Bag",
+    "bagCount": "Bag, {count, plural, =0 {empty} one {# item} other {# items}}"
+  },
+  "nav": {
+    "newIn": "New in",
+    "shopAll": "Shop all",
+    "outerwear": "Outerwear",
+    "knitwear": "Knitwear",
+    "shirts": "Shirts",
+    "trousers": "Trousers",
+    "accessories": "Accessories"
+  },
+  "switchers": {
+    "language": "Language",
+    "currency": "Currency",
+    "currencyNames": {
+      "MAD": "Moroccan dirham",
+      "EUR": "Euro",
+      "USD": "US dollar"
+    }
+  },
+  "home": {
+    "heroEyebrow": "Autumn–Winter 2026",
+    "heroTitle": "Light, line and linen.",
+    "heroBody": "A wardrobe of quiet essentials, cut between Casablanca and Paris in natural fibres that soften with every wear.",
+    "heroCta": "Discover the collection",
+    "heroImageCaption": "Campaign imagery arrives with the catalogue.",
+    "categoriesTitle": "Shop by category",
+    "statement": "We make fewer things, and we make them to last — garments chosen for their fabric, their cut and the light they hold.",
+    "values": {
+      "fibresTitle": "Natural fibres",
+      "fibresBody": "Linen, wool, cotton and silk, sourced from mills we know by name.",
+      "runsTitle": "Small runs",
+      "runsBody": "Produced in limited quantities to avoid overstock and waste.",
+      "deliveryTitle": "Delivered with care",
+      "deliveryBody": "Card or cash on delivery across Morocco, and tracked shipping worldwide."
+    }
+  },
+  "footer": {
+    "tagline": "Modern essentials, cut between Casablanca and Paris.",
+    "shop": "Shop",
+    "help": "Help",
+    "house": "The house",
+    "shipping": "Shipping & delivery",
+    "returns": "Returns & exchanges",
+    "sizeGuide": "Size guide",
+    "contact": "Contact",
+    "story": "Our story",
+    "materials": "Materials & care",
+    "preferences": "Preferences",
+    "rights": "© {year} NOUR. A portfolio project — not a real store."
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "This page has wandered off.",
+    "body": "The page you are looking for doesn’t exist or has moved.",
+    "cta": "Back to the homepage"
+  },
+  "error": {
+    "title": "Something went wrong.",
+    "body": "Please try again. If the problem persists, come back in a moment.",
+    "retry": "Try again"
+  }
+}
