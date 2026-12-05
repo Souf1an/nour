@@ -4,6 +4,7 @@ import { MenuIcon, XIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { AccountLink } from "@/features/auth/account-link";
 import { Link } from "@/i18n/navigation";
 import { localeConfig } from "@/i18n/locales";
 import { LocaleSwitcher } from "./locale-switcher";
@@ -60,9 +61,7 @@ export function MobileMenu({ currencySlot }: { currencySlot: ReactNode }) {
         </nav>
         <div className="mt-auto space-y-5 border-t border-line px-6 py-6 text-sm">
           <div className="flex gap-6">
-            <Link href="/account" onClick={close} className="link-underline">
-              {t("header.account")}
-            </Link>
+            <AccountLink onClick={close} className="link-underline" />
             <Link href="/search" onClick={close} className="link-underline">
               {t("header.search")}
             </Link>

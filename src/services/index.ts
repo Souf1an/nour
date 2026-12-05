@@ -20,3 +20,12 @@ export function getApi(): Api {
 export type * from "./contracts";
 export { ApiError, isApiError, type ApiErrorCode } from "./errors";
 export { DEMO_ACCOUNTS, DEMO_PASSWORD } from "./mock/seed";
+export type {
+  AddressInput,
+  CheckoutInput,
+  ProfileInput,
+  RateInput,
+  ReviewInput,
+  SignInInput,
+  SignUpInput,
+} from "./schemas";

@@ -1,7 +1,9 @@
-import { SearchIcon, ShoppingBagIcon } from "lucide-react";
+import { SearchIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Wordmark } from "@/components/brand/logo";
 import { shippingZones } from "@/data";
+import { AccountLink } from "@/features/auth/account-link";
+import { CartDrawerServer } from "@/features/cart/cart-drawer-server";
 import { formatMoney } from "@/lib/pricing";
 import { Link } from "@/i18n/navigation";
 import { CurrencySwitcherServer } from "./currency-switcher-server";
@@ -63,20 +65,8 @@ export async function SiteHeader() {
               <SearchIcon aria-hidden className="size-5 sm:hidden" strokeWidth={1.5} />
               <span className="hidden link-underline py-1 sm:inline">{t("header.search")}</span>
             </Link>
-            <Link href="/account" className="hidden link-underline py-1 lg:inline">
-              {t("header.account")}
-            </Link>
-            {/* Static until the cart lands in Phase 4. */}
-            <Link
-              href="/cart"
-              aria-label={t("header.bagCount", { count: 0 })}
-              className="-me-2 inline-flex size-11 items-center justify-center sm:me-0 sm:size-auto"
-            >
-              <ShoppingBagIcon aria-hidden className="size-5 sm:hidden" strokeWidth={1.5} />
-              <span className="hidden link-underline py-1 sm:inline">
-                {t("header.bag")} <span className="tabular-nums">(0)</span>
-              </span>
-            </Link>
+            <AccountLink className="hidden link-underline py-1 lg:inline" />
+            <CartDrawerServer />
           </div>
         </div>
       </header>

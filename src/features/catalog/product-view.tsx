@@ -3,10 +3,11 @@
 import { cn } from "cn";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import type { SizeGuideKind } from "@/content/size-guide";
-import { getApi, isApiError } from "@/services";
+import { cartActions, useStore } from "@/features/store/store";
+import { isApiError } from "@/services";
 import { SizeGuide } from "./size-guide";
 
 export type ProductViewData = {
@@ -45,12 +46,11 @@ export function ProductView({
   details: ReactNode;
 }) {
   const t = useTranslations("product");
-  const [stock, setStock] = useState(() =>
-    Object.fromEntries(data.variants.map((v) => [v.id, v.stock])),
-  );
+  // Live stock from the API once loaded (orders placed in this browser reduce it).
+  const { stock } = useStore();
   const stockFor = (color: string, size: string) => {
     const variant = data.variants.find((v) => v.color === color && v.size === size);
-    return variant ? (stock[variant.id] ?? 0) : 0;
+    return variant ? (stock[variant.id] ?? variant.stock) : 0;
   };
   const colorInStock = (color: string) => data.sizes.some((s) => stockFor(color, s) > 0);
 
@@ -66,18 +66,6 @@ export function ProductView({
   const [size, setSize] = useState<string | null>(data.sizes.length === 1 ? data.sizes[0]! : null);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const gallery = useRef<HTMLUListElement>(null);
-
-  // Live stock from the API (orders placed in this browser reduce it).
-  useEffect(() => {
-    let cancelled = false;
-    getApi()
-      .catalog.stock()
-      .then((live) => !cancelled && setStock((prev) => ({ ...prev, ...live })))
-      .catch(() => {}); // keep the catalogue snapshot
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   const selectColor = (code: string) => {
     setPicked(code);
@@ -104,8 +92,9 @@ export function ProductView({
     }
     setStatus({ kind: "adding" });
     try {
-      await getApi().cart.add(selected.id);
+      await cartActions.add(selected.id);
       setStatus({ kind: "added" });
+      cartActions.open();
     } catch (error) {
       const available =
         isApiError(error) && error.code === "out_of_stock" ? error.details?.available : null;

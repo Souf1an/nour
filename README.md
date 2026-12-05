@@ -11,7 +11,7 @@ payment provider: the catalogue is static typed data, and accounts, carts, order
 edits live in your browser (localStorage). The UI talks only to typed service interfaces
 (`src/services/contracts.ts`), so a real backend can replace the mock without touching the UI.
 
-**Status:** in progress (Phase 3 of 8: catalogue). The full README (features, screenshots,
+**Status:** in progress (Phase 4 of 8: cart & demo auth). The full README (features, screenshots,
 architecture diagram, test cards, demo credentials) comes with the final phase. See
 [docs/PLAN.md](docs/PLAN.md) for the plan and design decisions.
 
