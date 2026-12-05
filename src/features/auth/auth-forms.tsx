@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { authActions, useStore } from "@/features/store/store";
 import { Link, useRouter } from "@/i18n/navigation";
 import { isApiError } from "@/services";
-import { Field, invalidFields } from "./field";
+import { Field, invalidFields } from "@/components/form/field";
 
 /** Where to go after signing in: `?next=` when it's a local path, else the account. */
 function nextPath(): string {

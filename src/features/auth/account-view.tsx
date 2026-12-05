@@ -4,11 +4,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState, useTransition, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import type { User } from "@/domain/types";
+import { OrderHistory } from "@/features/orders/order-history";
 import { authActions, useStore } from "@/features/store/store";
 import { useRouter } from "@/i18n/navigation";
 import { localeConfig, locales, type Locale } from "@/i18n/locales";
 import { isApiError } from "@/services";
-import { Field, invalidFields } from "./field";
+import { Field, invalidFields } from "@/components/form/field";
 
 /**
  * The signed-in area. User data lives in the browser, so the page is a static shell and
@@ -78,7 +79,14 @@ function SignedIn({ user }: { user: User }) {
         </Button>
       </header>
 
-      <div className="grid gap-x-16 gap-y-14 pt-12 lg:grid-cols-12">
+      <section aria-labelledby="orders-title" className="pt-12">
+        <h2 id="orders-title" className="text-display text-3xl">
+          {t("orders")}
+        </h2>
+        <OrderHistory />
+      </section>
+
+      <div className="grid gap-x-16 gap-y-14 pt-16 lg:grid-cols-12">
         <section aria-labelledby="profile-title" className="lg:col-span-7">
           <h2 id="profile-title" className="text-display text-3xl">
             {t("profile")}

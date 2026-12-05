@@ -16,13 +16,17 @@ import { isApiError } from "@/services";
 import { cartActions, useStore } from "@/features/store/store";
 
 /** Same cap the API enforces per line. */
-const MAX_LINE_QUANTITY = 10;
+export const MAX_LINE_QUANTITY = 10;
 const morocco = shippingZones.find((z) => z.code === "MA")!;
 
 type Change = { variantId: string; quantity: number };
 
 /** Joins cart lines with the catalogue (name, colour, image, price) for display. */
-function resolveLines(lines: readonly CartLine[], stock: Record<string, number>, locale: Locale) {
+export function resolveLines(
+  lines: readonly CartLine[],
+  stock: Record<string, number>,
+  locale: Locale,
+) {
   return lines.flatMap((line) => {
     const variant = variantById.get(line.variantId);
     const product = variant && productBySlug.get(variant.productSlug);
