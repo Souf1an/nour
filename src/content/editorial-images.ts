@@ -5,8 +5,7 @@ import type messages from "@/messages/en.json";
  *
  * All photos are from Unsplash under the Unsplash License (free to use, no attribution
  * required, though we credit photographers anyway: see docs/IMAGE_CREDITS.md).
- * For now they're served from Unsplash's CDN through next/image. Phase 2 copies them
- * into Supabase Storage alongside the product images.
+ * They're served from Unsplash's CDN through next/image. The category cards reuse them.
  */
 
 export type EditorialImage = {

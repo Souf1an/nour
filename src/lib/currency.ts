@@ -1,7 +1,7 @@
 /**
  * Currency primitives shared by server and client.
  * Prices are stored once, in MAD minor units (centimes). Conversion to EUR/USD
- * uses rates from the `exchange_rates` table (Phase 2/3).
+ * uses the exchange rates in src/data (editable by the admin, see src/lib/pricing.ts).
  */
 export const currencies = ["MAD", "EUR", "USD"] as const;
 export type Currency = (typeof currencies)[number];

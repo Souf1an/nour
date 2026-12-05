@@ -1,8 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 
-// Phase 1: locale negotiation + redirects (/ -> /en|/fr|/ar).
-// Phase 4 will compose Supabase session refresh into this same proxy.
+// Locale negotiation + redirects (/ -> /en|/fr|/ar), remembered in NEXT_LOCALE.
 export default createMiddleware(routing);
 
 export const config = {
