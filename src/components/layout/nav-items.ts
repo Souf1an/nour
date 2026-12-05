@@ -1,6 +1,5 @@
 /**
- * Primary navigation. Category slugs match the seed data (Phase 2);
- * the routes themselves arrive with the catalog in Phase 3.
+ * Primary navigation. Category slugs match src/data/catalog.ts.
  */
 export const primaryNav = [
   { key: "newIn", href: "/shop?sort=newest" },

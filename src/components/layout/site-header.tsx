@@ -1,23 +1,20 @@
 import { SearchIcon, ShoppingBagIcon } from "lucide-react";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Wordmark } from "@/components/brand/logo";
+import { shippingZones } from "@/data";
+import { formatMoney } from "@/lib/pricing";
 import { Link } from "@/i18n/navigation";
 import { CurrencySwitcherServer } from "./currency-switcher-server";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileMenu } from "./mobile-menu";
 import { primaryNav } from "./nav-items";
 
-/** Free-shipping threshold for Morocco, in MAD. Moves to the shipping_zones table in Phase 2. */
-const FREE_SHIPPING_MAD = 1000;
-
 export async function SiteHeader() {
   const t = await getTranslations();
-  const format = await getFormatter();
-  const threshold = format.number(FREE_SHIPPING_MAD, {
-    style: "currency",
-    currency: "MAD",
-    maximumFractionDigits: 0,
-  });
+  const locale = await getLocale();
+  // Free-shipping threshold for Morocco, always shown in dirhams (it applies to MA orders).
+  const freeOver = shippingZones.find((z) => z.code === "MA")?.freeOver ?? 0;
+  const threshold = formatMoney(freeOver, "MAD", locale);
 
   return (
     <>

@@ -1,19 +1,41 @@
 import { ArrowRightIcon } from "lucide-react";
 import Image from "next/image";
+import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { CrescentMark } from "@/components/brand/logo";
 import { buttonVariants } from "@/components/ui/button";
 import { editorialImages } from "@/content/editorial-images";
+import { products } from "@/data";
+import { getPriceFormatter } from "@/features/catalog/pricing";
+import { ProductCard, ProductGrid, ProductGridSkeleton } from "@/features/catalog/product-card";
+import { sortProducts } from "@/lib/catalog-query";
 import { Link } from "@/i18n/navigation";
 import { initLocale } from "@/i18n/server";
 
 const categories = ["outerwear", "knitwear", "shirts", "trousers", "accessories"] as const;
 const values = ["fibres", "runs", "delivery"] as const;
 
+/** Featured pieces, newest first; four on desktop. */
+async function FeaturedProducts() {
+  const { format } = await getPriceFormatter();
+  const featured = sortProducts(
+    products.filter((p) => p.featured && p.status === "active"),
+    "newest",
+  ).slice(0, 4);
+  return (
+    <ProductGrid>
+      {featured.map((product) => (
+        <li key={product.slug}>
+          <ProductCard product={product} format={format} />
+        </li>
+      ))}
+    </ProductGrid>
+  );
+}
+
 /**
  * Editorial home page: full-bleed hero, asymmetric magazine spread, category strip,
- * an ink statement band, and the house values. Product data replaces the editorial
- * links in Phase 3 (featured products, new arrivals).
+ * featured products, an ink statement band, and the house values.
  */
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   await initLocale(params);
@@ -113,6 +135,26 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               <span>{t("spreadCaptionSmall")}</span>
             </figcaption>
           </figure>
+        </div>
+      </section>
+
+      {/* ── The edit: featured pieces (prices stream in with the currency cookie) ── */}
+      <section aria-labelledby="edit-title" className="pb-24 lg:pb-36">
+        <div className="container-page flex items-end justify-between gap-6">
+          <div>
+            <p className="label-caps text-muted-foreground">{t("editEyebrow")}</p>
+            <h2 id="edit-title" className="mt-3 text-display text-[clamp(2.25rem,4vw,3.5rem)]">
+              {t("editTitle")}
+            </h2>
+          </div>
+          <Link href="/shop" className="shrink-0 link-underline pb-1 label-caps">
+            {tNav("shopAll")}
+          </Link>
+        </div>
+        <div className="container-page mt-10">
+          <Suspense fallback={<ProductGridSkeleton count={4} />}>
+            <FeaturedProducts />
+          </Suspense>
         </div>
       </section>
 

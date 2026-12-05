@@ -75,7 +75,7 @@ Review          product · user · rating · title? · body · status · created
 | --- | ------------------------------------------------------------------------------------------------ | ------ |
 | 1   | Foundation: scaffold, design system, i18n + RTL, header/footer, switchers                        | ✅     |
 | 2   | Data layer: remove Supabase, catalogue data (24 products), service interfaces, storage, pricing  | ✅     |
-| 3   | Catalogue: home, `/shop`, `/c/[slug]`, PDP, search, URL filters/sort, currency conversion        |        |
+| 3   | Catalogue: home, `/shop`, `/c/[slug]`, PDP, search, URL filters/sort, currency conversion        | ✅     |
 | 4   | Cart & demo auth: cart drawer, optimistic updates, sign-in/up, demo accounts, merge on sign-in   |        |
 | 5   | Checkout & orders: server-style totals, simulated card payment, COD, confirmation, order history |        |
 | 6   | Wishlist & reviews: verified-buyer reviews, ratings                                              |        |
