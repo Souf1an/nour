@@ -62,6 +62,9 @@ export function MobileMenu({ currencySlot }: { currencySlot: ReactNode }) {
         <div className="mt-auto space-y-5 border-t border-line px-6 py-6 text-sm">
           <div className="flex gap-6">
             <AccountLink onClick={close} className="link-underline" />
+            <Link href="/wishlist" onClick={close} className="link-underline">
+              {t("wishlist.title")}
+            </Link>
             <Link href="/search" onClick={close} className="link-underline">
               {t("header.search")}
             </Link>

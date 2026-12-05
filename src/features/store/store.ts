@@ -12,7 +12,13 @@
 import { useSyncExternalStore } from "react";
 import { defaultExchangeRates } from "@/data";
 import type { CartLine, ExchangeRate, User } from "@/domain/types";
-import { getApi, type ProfileInput, type SignInInput, type SignUpInput } from "@/services";
+import {
+  getApi,
+  type ProfileInput,
+  type RatingSummary,
+  type SignInInput,
+  type SignUpInput,
+} from "@/services";
 
 export type StoreState = {
   /** False until the first load from the API has finished. */
@@ -22,6 +28,10 @@ export type StoreState = {
   /** Live stock per variant id (empty until loaded: fall back to the catalogue). */
   stock: Record<string, number>;
   rates: ExchangeRate[];
+  /** Product slugs the signed-in user saved (empty for guests). */
+  wishlist: string[];
+  /** Approved-review average and count per product slug. */
+  ratings: Record<string, RatingSummary>;
   cartOpen: boolean;
 };
 
@@ -31,6 +41,8 @@ const initialState: StoreState = {
   cart: [],
   stock: {},
   rates: defaultExchangeRates,
+  wishlist: [],
+  ratings: {},
   cartOpen: false,
 };
 
@@ -49,13 +61,15 @@ async function load() {
   const id = ++loadId;
   const api = getApi();
   try {
-    const [user, cart, stock, rates] = await Promise.all([
+    const [user, cart, stock, rates, ratings] = await Promise.all([
       api.auth.session(),
       api.cart.get(),
       api.catalog.stock(),
       api.rates.list(),
+      api.reviews.summaries(),
     ]);
-    if (id === loadId) set({ ready: true, user, cart, stock, rates });
+    const wishlist = user ? await api.wishlist.list() : [];
+    if (id === loadId) set({ ready: true, user, cart, stock, rates, ratings, wishlist });
   } catch {
     if (id === loadId) set({ ready: true });
   }
@@ -99,6 +113,18 @@ export const cartActions = {
     set({ cart: await getApi().cart.remove(variantId) });
   },
 };
+
+/** Optimistic: the heart fills at once and rolls back if the API refuses. */
+export async function toggleWishlist(slug: string) {
+  const before = state.wishlist;
+  set({ wishlist: before.includes(slug) ? before.filter((s) => s !== slug) : [slug, ...before] });
+  try {
+    await getApi().wishlist.toggle(slug);
+  } catch (error) {
+    set({ wishlist: before });
+    throw error;
+  }
+}
 
 /** Signing in merges the guest bag into the account, so everything is reloaded. */
 export const authActions = {

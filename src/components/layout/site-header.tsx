@@ -4,6 +4,7 @@ import { Wordmark } from "@/components/brand/logo";
 import { shippingZones } from "@/data";
 import { AccountLink } from "@/features/auth/account-link";
 import { CartDrawerServer } from "@/features/cart/cart-drawer-server";
+import { WishlistLink } from "@/features/wishlist/wishlist-link";
 import { formatMoney } from "@/lib/pricing";
 import { Link } from "@/i18n/navigation";
 import { CurrencySwitcherServer } from "./currency-switcher-server";
@@ -66,6 +67,7 @@ export async function SiteHeader() {
               <span className="hidden link-underline py-1 sm:inline">{t("header.search")}</span>
             </Link>
             <AccountLink className="hidden link-underline py-1 lg:inline" />
+            <WishlistLink />
             <CartDrawerServer />
           </div>
         </div>

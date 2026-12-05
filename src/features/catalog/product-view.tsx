@@ -8,10 +8,12 @@ import { Button } from "@/components/ui/button";
 import type { SizeGuideKind } from "@/content/size-guide";
 import { cartActions, useStore } from "@/features/store/store";
 import { isApiError } from "@/services";
+import { WishlistButton } from "@/features/wishlist/wishlist-button";
 import { SizeGuide } from "./size-guide";
 
 export type ProductViewData = {
   slug: string;
+  name: string;
   images: { id: string; src: string; alt: string; color: string | null }[];
   colors: { code: string; hex: string; name: string }[];
   sizes: string[];
@@ -239,6 +241,10 @@ export function ProductView({
           >
             {status.kind === "added" ? t("added") : status.kind === "error" ? status.message : null}
           </p>
+
+          <div className="mt-1">
+            <WishlistButton slug={data.slug} name={data.name} variant="page" />
+          </div>
 
           {selected && (
             <p className="mt-2 text-xs text-muted-foreground">

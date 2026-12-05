@@ -2,6 +2,8 @@ import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { colorByCode } from "@/data";
 import type { Product } from "@/domain/types";
+import { CardRating } from "@/features/reviews/rating-badges";
+import { WishlistButton } from "@/features/wishlist/wishlist-button";
 import { Link } from "@/i18n/navigation";
 import type { PriceFormat } from "./pricing";
 
@@ -81,6 +83,8 @@ export async function ProductCard({
           </p>
         </div>
       </Link>
+      <WishlistButton slug={product.slug} name={name} variant="card" />
+      <CardRating slug={product.slug} />
 
       {product.colors.length > 1 && (
         <p className="mt-2 flex items-center gap-1.5">

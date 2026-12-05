@@ -78,6 +78,6 @@ Review          product · user · rating · title? · body · status · created
 | 3   | Catalogue: home, `/shop`, `/c/[slug]`, PDP, search, URL filters/sort, currency conversion        | ✅     |
 | 4   | Cart & demo auth: cart drawer, optimistic updates, sign-in/up, demo accounts, merge on sign-in   | ✅     |
 | 5   | Checkout & orders: server-style totals, simulated card payment, COD, confirmation, order history | ✅     |
-| 6   | Wishlist & reviews: verified-buyer reviews, ratings                                              |        |
+| 6   | Wishlist & reviews: verified-buyer reviews, ratings                                              | ✅     |
 | 7   | Admin: stats, products CRUD, orders, stock, reviews, exchange rates                              |        |
 | 8   | Polish & ship: SEO, a11y pass, info pages, tests, README, Vercel deploy                          |        |

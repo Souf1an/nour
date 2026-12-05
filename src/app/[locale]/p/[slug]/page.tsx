@@ -9,6 +9,8 @@ import type { Product } from "@/domain/types";
 import { getPriceFormatter } from "@/features/catalog/pricing";
 import { ProductCard, ProductGrid, ProductGridSkeleton } from "@/features/catalog/product-card";
 import { ProductView, type ProductViewData } from "@/features/catalog/product-view";
+import { RatingSummaryLink } from "@/features/reviews/rating-badges";
+import { ReviewsSection } from "@/features/reviews/reviews-section";
 import { Link } from "@/i18n/navigation";
 import { isLocale } from "@/i18n/locales";
 import { initLocale } from "@/i18n/server";
@@ -85,6 +87,7 @@ async function ProductContent({ params }: { params: PageProps<"/[locale]/p/[slug
 
   const data: ProductViewData = {
     slug: product.slug,
+    name: product.name[locale],
     images: product.images.map((img) => ({
       id: img.id,
       src: img.src,
@@ -131,6 +134,9 @@ async function ProductContent({ params }: { params: PageProps<"/[locale]/p/[slug
           <ProductPrice product={product} />
         </Suspense>
       </div>
+      <div className="mt-2">
+        <RatingSummaryLink slug={product.slug} />
+      </div>
     </>
   );
 
@@ -164,6 +170,8 @@ async function ProductContent({ params }: { params: PageProps<"/[locale]/p/[slug
   return (
     <>
       <ProductView data={data} header={header} details={details} />
+
+      <ReviewsSection slug={product.slug} name={product.name[locale]} />
 
       <section aria-labelledby="related-title" className="mt-24 lg:mt-36">
         <h2 id="related-title" className="text-display text-[clamp(2rem,3.5vw,3rem)]">
