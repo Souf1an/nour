@@ -2,6 +2,8 @@
 
 > Modern essentials cut between Casablanca and Paris: linen, wool and light.
 
+**Live demo: [nour-lovat.vercel.app](https://nour-lovat.vercel.app)**
+
 A fictional minimal-luxury fashion store, built as a portfolio project. It is trilingual (English,
 French, and Arabic with full right-to-left layout), sells in three currencies (MAD, EUR, USD), and has
 card and cash-on-delivery checkout, customer accounts, verified-buyer reviews, a wishlist and a
