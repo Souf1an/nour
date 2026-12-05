@@ -558,5 +558,27 @@
       "demo": "Demo data",
       "demoBody": "Everything in this store lives in your browser. Reset to restore the original orders, stock, reviews and rates."
     }
+  },
+  "help": {
+    "title": "Help",
+    "nav": "Help topics",
+    "topics": {
+      "shipping": "Shipping & delivery",
+      "returns": "Returns & exchanges",
+      "size-guide": "Size guide",
+      "materials": "Materials & care",
+      "contact": "Contact"
+    },
+    "rates": "Delivery rates",
+    "zone": "Destination",
+    "cost": "Delivery",
+    "freeOver": "Free over",
+    "cod": "Cash on delivery",
+    "yes": "Yes",
+    "no": "No",
+    "ratesNote": "Shown in dirhams; converted at checkout if you shop in euros or dollars.",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Studio"
   }
 }

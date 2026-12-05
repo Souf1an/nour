@@ -3,14 +3,14 @@
 import { XIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { sizeGuide, type SizeGuideKind } from "@/content/size-guide";
+import type { SizeGuideKind } from "@/content/size-guide";
 import { localeConfig } from "@/i18n/locales";
+import { SizeTable } from "./size-table";
 
 /** Size guide drawer: the measurement table for this product's kind of garment. */
 export function SizeGuide({ kind }: { kind: SizeGuideKind }) {
   const t = useTranslations("sizeGuide");
   const locale = useLocale();
-  const table = sizeGuide[kind];
 
   return (
     <Sheet>
@@ -32,34 +32,9 @@ export function SizeGuide({ kind }: { kind: SizeGuideKind }) {
         <div className="overflow-y-auto px-6 py-6">
           <h3 className="text-display text-3xl">{t(kind)}</h3>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t("intro")}</p>
-          <table className="mt-8 w-full text-sm tabular-nums">
-            <thead>
-              <tr className="border-b border-ink text-start">
-                <th scope="col" className="py-2 text-start label-caps">
-                  {t("size")}
-                </th>
-                {table.columns.map((column) => (
-                  <th key={column} scope="col" className="py-2 text-end label-caps">
-                    {t(column)}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {table.rows.map((row) => (
-                <tr key={row.size} className="border-b border-line">
-                  <th scope="row" className="py-3 text-start font-medium">
-                    {row.size}
-                  </th>
-                  {table.columns.map((column) => (
-                    <td key={column} className="py-3 text-end" dir="ltr">
-                      {(row as Record<string, string>)[column]}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="mt-8">
+            <SizeTable kind={kind} />
+          </div>
         </div>
       </SheetContent>
     </Sheet>

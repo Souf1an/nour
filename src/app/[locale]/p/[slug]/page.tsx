@@ -11,10 +11,13 @@ import { ProductCard, ProductGrid, ProductGridSkeleton } from "@/features/catalo
 import { ProductView, type ProductViewData } from "@/features/catalog/product-view";
 import { RatingSummaryLink } from "@/features/reviews/rating-badges";
 import { ReviewsSection } from "@/features/reviews/reviews-section";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Link } from "@/i18n/navigation";
+import { breadcrumbJsonLd, productJsonLd } from "@/lib/structured-data";
 import { isLocale } from "@/i18n/locales";
 import { initLocale } from "@/i18n/server";
 import { formatMoney } from "@/lib/pricing";
+import { alternatesFor } from "@/lib/seo";
 
 export function generateStaticParams() {
   return products.filter((p) => p.status === "active").map((p) => ({ slug: p.slug }));
@@ -35,6 +38,7 @@ export async function generateMetadata({
   return {
     title: product.name[locale],
     description: product.description[locale],
+    alternates: alternatesFor(locale, `/p/${slug}`),
     openGraph: {
       type: "website",
       images: image
@@ -169,6 +173,14 @@ async function ProductContent({ params }: { params: PageProps<"/[locale]/p/[slug
 
   return (
     <>
+      <JsonLd data={productJsonLd(product, category, locale)} />
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: t("home"), path: "" },
+          { name: category.name[locale], path: `/c/${category.slug}` },
+          { name: product.name[locale], path: `/p/${product.slug}` },
+        ])}
+      />
       <ProductView data={data} header={header} details={details} />
 
       <ReviewsSection slug={product.slug} name={product.name[locale]} />

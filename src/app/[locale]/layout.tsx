@@ -25,10 +25,6 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     metadataBase: new URL(siteUrl),
     title: { default: t("title"), template: "%s — NOUR" },
     description: t("description"),
-    alternates: {
-      canonical: `/${locale}`,
-      languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}`])), "x-default": "/en" },
-    },
     openGraph: {
       siteName: "NOUR",
       locale: localeConfig[locale].ogLocale,

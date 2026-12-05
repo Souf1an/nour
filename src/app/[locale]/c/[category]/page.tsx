@@ -6,6 +6,7 @@ import { CategoryNav, Listing, ListingHeader, type SearchParams } from "@/featur
 import { ProductGridSkeleton } from "@/features/catalog/product-card";
 import { isLocale } from "@/i18n/locales";
 import { initLocale } from "@/i18n/server";
+import { alternatesFor } from "@/lib/seo";
 
 export function generateStaticParams() {
   return categories.map((c) => ({ category: c.slug }));
@@ -20,6 +21,7 @@ export async function generateMetadata({
   return {
     title: category.name[locale],
     description: category.description[locale],
+    alternates: alternatesFor(locale, `/c/${slug}`),
     openGraph: { images: [category.image] },
   };
 }

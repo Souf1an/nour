@@ -558,5 +558,27 @@
       "demo": "Données de démo",
       "demoBody": "Tout dans cette boutique est stocké dans votre navigateur. Réinitialisez pour retrouver les commandes, stocks, avis et taux d'origine."
     }
+  },
+  "help": {
+    "title": "Aide",
+    "nav": "Rubriques d’aide",
+    "topics": {
+      "shipping": "Livraison",
+      "returns": "Retours et échanges",
+      "size-guide": "Guide des tailles",
+      "materials": "Matières et entretien",
+      "contact": "Contact"
+    },
+    "rates": "Frais de livraison",
+    "zone": "Destination",
+    "cost": "Livraison",
+    "freeOver": "Offerte dès",
+    "cod": "Paiement à la livraison",
+    "yes": "Oui",
+    "no": "Non",
+    "ratesNote": "Montants en dirhams, convertis au paiement si vous achetez en euros ou en dollars.",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "address": "Atelier"
   }
 }

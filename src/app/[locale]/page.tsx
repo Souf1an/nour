@@ -1,4 +1,5 @@
 import { ArrowRightIcon } from "lucide-react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
@@ -9,8 +10,18 @@ import { products } from "@/data";
 import { getPriceFormatter } from "@/features/catalog/pricing";
 import { ProductCard, ProductGrid, ProductGridSkeleton } from "@/features/catalog/product-card";
 import { sortProducts } from "@/lib/catalog-query";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Link } from "@/i18n/navigation";
+import { organizationJsonLd } from "@/lib/structured-data";
 import { initLocale } from "@/i18n/server";
+import { isLocale } from "@/i18n/locales";
+import { alternatesFor } from "@/lib/seo";
+
+// Title and description come from the locale layout.
+export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  return isLocale(locale) ? { alternates: alternatesFor(locale, "") } : {};
+}
 
 const categories = ["outerwear", "knitwear", "shirts", "trousers", "accessories"] as const;
 const values = ["fibres", "runs", "delivery"] as const;
@@ -38,13 +49,15 @@ async function FeaturedProducts() {
  * featured products, an ink statement band, and the house values.
  */
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
-  await initLocale(params);
+  const locale = await initLocale(params);
   const t = await getTranslations("home");
+  const tMeta = await getTranslations("meta");
   const tNav = await getTranslations("nav");
   const img = editorialImages;
 
   return (
     <>
+      <JsonLd data={organizationJsonLd(locale, tMeta("description"))} />
       {/* ── Hero: full-bleed photograph, oversized headline ── */}
       <section className="relative isolate flex h-[calc(100svh-var(--header-height)-2.25rem)] min-h-[36rem] items-end overflow-hidden bg-ink text-paper">
         <Image

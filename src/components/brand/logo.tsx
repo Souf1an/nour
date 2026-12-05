@@ -34,7 +34,8 @@ export function CrescentMark({
 /**
  * Wordmark: N · crescent · U R, set in Bodoni Moda. It's always Latin and left-to-right,
  * like most fashion logotypes, so it looks the same in every locale. The accessible name
- * comes from the surrounding link.
+ * comes from the surrounding link. The letters are drawn as generated content, not text,
+ * so the logotype's "N·UR" spelling isn't read as the link's visible label (WCAG 2.5.3).
  */
 export function Wordmark({ className }: { className?: string }) {
   return (
@@ -46,9 +47,9 @@ export function Wordmark({ className }: { className?: string }) {
         className,
       )}
     >
-      N
+      <span className="before:content-['N']" />
       <CrescentMark strokeWidth={5} className="me-[0.3em] size-[0.72em]" />
-      UR
+      <span className="before:content-['UR']" />
     </span>
   );
 }

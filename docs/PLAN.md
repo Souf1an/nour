@@ -29,7 +29,7 @@ backend (e.g. Supabase) can replace it without touching the UI. The README state
 | Admin            | Fully translated, under `/[locale]/admin`, visible to the demo admin                                                                                 |
 | Shipping & tax   | Two zones (Morocco, International), flat rate + free-shipping threshold; prices tax-inclusive                                                        |
 | Cash on delivery | Morocco + MAD only; order created as `pending` with payment method `cod`                                                                             |
-| Tooling          | pnpm · Vitest (pricing, cart, services) · one Playwright checkout smoke test                                                                         |
+| Tooling          | pnpm · Vitest (pricing, catalogue queries, services, order lifecycle, stats) · Playwright smoke + axe (WCAG 2.1 AA) · GitHub Actions CI              |
 | Images           | Unsplash (free licence), served from Unsplash's CDN through `next/image`; credits in `docs/IMAGE_CREDITS.md`                                         |
 
 ## Architecture
@@ -71,13 +71,13 @@ Review          product · user · rating · title? · body · status · created
 
 ## Phases
 
-| #   | Phase                                                                                                                    | Status |
-| --- | ------------------------------------------------------------------------------------------------------------------------ | ------ |
-| 1   | Foundation: scaffold, design system, i18n + RTL, header/footer, switchers                                                | ✅     |
-| 2   | Data layer: remove Supabase, catalogue data (24 products), service interfaces, storage, pricing                          | ✅     |
-| 3   | Catalogue: home, `/shop`, `/c/[slug]`, PDP, search, URL filters/sort, currency conversion                                | ✅     |
-| 4   | Cart & demo auth: cart drawer, optimistic updates, sign-in/up, demo accounts, merge on sign-in                           | ✅     |
-| 5   | Checkout & orders: server-style totals, simulated card payment, COD, confirmation, order history                         | ✅     |
-| 6   | Wishlist & reviews: verified-buyer reviews, ratings                                                                      | ✅     |
-| 7   | Admin: dashboard, order lifecycle, live stock, review moderation, exchange rates (product copy ships with the catalogue) | ✅     |
-| 8   | Polish & ship: SEO, a11y pass, info pages, tests, README, Vercel deploy                                                  |        |
+| #   | Phase                                                                                                                                              | Status |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| 1   | Foundation: scaffold, design system, i18n + RTL, header/footer, switchers                                                                          | ✅     |
+| 2   | Data layer: remove Supabase, catalogue data (24 products), service interfaces, storage, pricing                                                    | ✅     |
+| 3   | Catalogue: home, `/shop`, `/c/[slug]`, PDP, search, URL filters/sort, currency conversion                                                          | ✅     |
+| 4   | Cart & demo auth: cart drawer, optimistic updates, sign-in/up, demo accounts, merge on sign-in                                                     | ✅     |
+| 5   | Checkout & orders: server-style totals, simulated card payment, COD, confirmation, order history                                                   | ✅     |
+| 6   | Wishlist & reviews: verified-buyer reviews, ratings                                                                                                | ✅     |
+| 7   | Admin: dashboard, order lifecycle, live stock, review moderation, exchange rates (product copy ships with the catalogue)                           | ✅     |
+| 8   | Polish & ship: SEO (canonical, hreflang, sitemap, JSON-LD), info pages, axe a11y pass, Playwright smoke, CI, README (deploy: when a remote exists) | ✅     |

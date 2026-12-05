@@ -33,7 +33,8 @@ export function CurrencySwitcher({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label={`${t("currency")}: ${t(`currencyNames.${optimistic}`)}`}
+        // The name includes the visible code (WCAG 2.5.3, label in name).
+        aria-label={`${t("currency")}: ${optimistic}, ${t(`currencyNames.${optimistic}`)}`}
         className={cn(
           "inline-flex items-center gap-1 py-1 transition-opacity hover:text-foreground",
           pending && "opacity-60",
