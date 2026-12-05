@@ -12,6 +12,7 @@
 import { useSyncExternalStore } from "react";
 import { defaultExchangeRates } from "@/data";
 import type { CartLine, ExchangeRate, User } from "@/domain/types";
+import { syncRates } from "@/features/currency/actions";
 import {
   getApi,
   type ProfileInput,
@@ -154,6 +155,7 @@ export const authActions = {
   },
   async resetDemo() {
     await getApi().resetDemo();
+    await syncRates(null); // back to the default rates on the server too
     await load();
   },
 };

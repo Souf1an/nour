@@ -2,11 +2,11 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState, useTransition, type FormEvent } from "react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import type { User } from "@/domain/types";
 import { OrderHistory } from "@/features/orders/order-history";
 import { authActions, useStore } from "@/features/store/store";
-import { useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { localeConfig, locales, type Locale } from "@/i18n/locales";
 import { isApiError } from "@/services";
 import { Field, invalidFields } from "@/components/form/field";
@@ -64,19 +64,26 @@ function SignedIn({ user }: { user: User }) {
             {user.email} · {t("memberSince", { date: since })}
           </p>
         </div>
-        <Button
-          variant="outline"
-          size="xl"
-          disabled={signingOut}
-          onClick={() =>
-            startSignOut(async () => {
-              await authActions.signOut();
-              router.push("/");
-            })
-          }
-        >
-          {signingOut ? t("signingOut") : t("signOut")}
-        </Button>
+        <div className="flex flex-wrap gap-3">
+          {user.role === "admin" && (
+            <Link href="/admin" className={buttonVariants({ size: "xl" })}>
+              {t("backOffice")}
+            </Link>
+          )}
+          <Button
+            variant="outline"
+            size="xl"
+            disabled={signingOut}
+            onClick={() =>
+              startSignOut(async () => {
+                await authActions.signOut();
+                router.push("/");
+              })
+            }
+          >
+            {signingOut ? t("signingOut") : t("signOut")}
+          </Button>
+        </div>
       </header>
 
       <section aria-labelledby="orders-title" className="pt-12">
@@ -176,7 +183,7 @@ function ProfileForm({ user }: { user: User }) {
 }
 
 /** Two-step button: a destructive action deserves a confirmation. */
-function ResetDemo() {
+export function ResetDemo() {
   const t = useTranslations("account");
   const [confirming, setConfirming] = useState(false);
   const [pending, startTransition] = useTransition();

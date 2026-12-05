@@ -3,7 +3,16 @@
  * them in the browser today, and a real backend (REST, tRPC, Supabase…) would implement
  * the same ones without the UI changing.
  */
-import type { Address, CartLine, ExchangeRate, Order, Review, User } from "@/domain/types";
+import type {
+  Address,
+  CartLine,
+  ExchangeRate,
+  Order,
+  OrderStatus,
+  Review,
+  ReviewStatus,
+  User,
+} from "@/domain/types";
 import type {
   AddressInput,
   CheckoutInput,
@@ -79,6 +88,21 @@ export type RatesApi = {
   update(input: RateInput): Promise<ExchangeRate>;
 };
 
+/** Back office. Every call requires the admin role. */
+export type AdminApi = {
+  /** All orders, newest first. */
+  orders(): Promise<Order[]>;
+  /** Move an order along its lifecycle (see domain/order-status); cancelling restocks. */
+  setOrderStatus(number: string, status: OrderStatus, note?: string): Promise<Order>;
+  /** Set a variant's stock level. */
+  setStock(variantId: string, stock: number): Promise<number>;
+  /** All reviews in every status, newest first. */
+  reviews(): Promise<Review[]>;
+  moderateReview(id: string, status: Exclude<ReviewStatus, "pending">): Promise<Review>;
+  /** Customer accounts (no password hashes). */
+  customers(): Promise<User[]>;
+};
+
 export type Api = {
   auth: AuthApi;
   catalog: CatalogApi;
@@ -87,6 +111,7 @@ export type Api = {
   orders: OrdersApi;
   reviews: ReviewsApi;
   rates: RatesApi;
+  admin: AdminApi;
   /** Notified after every committed change (any tab). */
   subscribe(listener: () => void): () => void;
   /** Wipe this browser's demo data and start again from the seed. */

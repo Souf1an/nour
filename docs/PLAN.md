@@ -48,7 +48,7 @@ Browser ──► Next.js (Vercel)
 
 - **Service interfaces** are the contract a real backend would implement; the UI never touches storage directly.
 - **Catalogue**: products, variants, images, colours, sizes, categories, zones and default rates in `src/data`.
-  Admin edits (products, stock, rates) are stored as overrides and merged client-side.
+  Admin edits (stock, rates) are stored as overrides; rates also travel in a cookie so server-rendered prices follow them.
 - **Cart**: guest cart in storage, merged into the account cart on sign-in; optimistic UI.
 - **Orders** snapshot currency, rate, unit prices, names, size/colour and address at purchase time.
 - **Stock** is checked at checkout and decremented on payment (or on COD order creation); cancelling restocks.
@@ -71,13 +71,13 @@ Review          product · user · rating · title? · body · status · created
 
 ## Phases
 
-| #   | Phase                                                                                            | Status |
-| --- | ------------------------------------------------------------------------------------------------ | ------ |
-| 1   | Foundation: scaffold, design system, i18n + RTL, header/footer, switchers                        | ✅     |
-| 2   | Data layer: remove Supabase, catalogue data (24 products), service interfaces, storage, pricing  | ✅     |
-| 3   | Catalogue: home, `/shop`, `/c/[slug]`, PDP, search, URL filters/sort, currency conversion        | ✅     |
-| 4   | Cart & demo auth: cart drawer, optimistic updates, sign-in/up, demo accounts, merge on sign-in   | ✅     |
-| 5   | Checkout & orders: server-style totals, simulated card payment, COD, confirmation, order history | ✅     |
-| 6   | Wishlist & reviews: verified-buyer reviews, ratings                                              | ✅     |
-| 7   | Admin: stats, products CRUD, orders, stock, reviews, exchange rates                              |        |
-| 8   | Polish & ship: SEO, a11y pass, info pages, tests, README, Vercel deploy                          |        |
+| #   | Phase                                                                                                                    | Status |
+| --- | ------------------------------------------------------------------------------------------------------------------------ | ------ |
+| 1   | Foundation: scaffold, design system, i18n + RTL, header/footer, switchers                                                | ✅     |
+| 2   | Data layer: remove Supabase, catalogue data (24 products), service interfaces, storage, pricing                          | ✅     |
+| 3   | Catalogue: home, `/shop`, `/c/[slug]`, PDP, search, URL filters/sort, currency conversion                                | ✅     |
+| 4   | Cart & demo auth: cart drawer, optimistic updates, sign-in/up, demo accounts, merge on sign-in                           | ✅     |
+| 5   | Checkout & orders: server-style totals, simulated card payment, COD, confirmation, order history                         | ✅     |
+| 6   | Wishlist & reviews: verified-buyer reviews, ratings                                                                      | ✅     |
+| 7   | Admin: dashboard, order lifecycle, live stock, review moderation, exchange rates (product copy ships with the catalogue) | ✅     |
+| 8   | Polish & ship: SEO, a11y pass, info pages, tests, README, Vercel deploy                                                  |        |

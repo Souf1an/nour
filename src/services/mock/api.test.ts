@@ -324,3 +324,53 @@ describe("persistence", () => {
     expect(await reloaded.auth.session()).toBeNull();
   });
 });
+
+describe("admin", () => {
+  it("is admin-only", async () => {
+    await expectError(api.admin.orders(), "unauthorized");
+    await api.auth.signInAsDemo("customer");
+    await expectError(api.admin.orders(), "forbidden");
+    await expectError(api.admin.setStock("x", 1), "forbidden");
+  });
+
+  it("moves orders along their lifecycle and restocks on cancel", async () => {
+    const stock = await api.catalog.stock();
+    const variant = stocked(stock, "leather-belt");
+    await api.cart.add(variant.id, 2);
+    const order = await api.orders.place({
+      email: "a@example.com",
+      address,
+      currency: "MAD",
+      locale: "en",
+      payment: { method: "cod" },
+    });
+    expect((await api.catalog.stock())[variant.id]).toBe(stock[variant.id]! - 2);
+
+    await api.auth.signInAsDemo("admin");
+    // Delivered straight from pending isn't a valid transition.
+    await expectError(api.admin.setOrderStatus(order.number, "delivered"), "conflict");
+
+    const cancelled = await api.admin.setOrderStatus(order.number, "cancelled", "Customer request");
+    expect(cancelled.status).toBe("cancelled");
+    expect(cancelled.events.at(-1)).toMatchObject({
+      status: "cancelled",
+      note: "Customer request",
+    });
+    expect((await api.catalog.stock())[variant.id]).toBe(stock[variant.id]);
+    // Final state.
+    await expectError(api.admin.setOrderStatus(order.number, "paid"), "conflict");
+  });
+
+  it("sets stock and moderates reviews", async () => {
+    await api.auth.signInAsDemo("admin");
+    const variant = productBySlug.get("leather-belt")!.variants[0]!;
+    await api.admin.setStock(variant.id, 42);
+    expect((await api.catalog.stock())[variant.id]).toBe(42);
+    await expectError(api.admin.setStock(variant.id, -1), "validation");
+
+    const pending = (await api.admin.reviews()).find((r) => r.status === "pending")!;
+    const before = (await api.reviews.list(pending.productSlug)).length;
+    await api.admin.moderateReview(pending.id, "approved");
+    expect(await api.reviews.list(pending.productSlug)).toHaveLength(before + 1);
+  });
+});

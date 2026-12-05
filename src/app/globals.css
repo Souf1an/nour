@@ -73,6 +73,8 @@
   --color-line: var(--line);
   --color-stone: var(--stone);
   --color-ink: var(--ink);
+  /* Data marks: a brighter clay, validated for chroma and contrast on paper (dataviz). */
+  --color-chart: #a65f3e;
   --color-clay: var(--clay);
   --font-sans: var(--font-body);
   --font-heading: var(--font-display);

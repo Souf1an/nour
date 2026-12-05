@@ -6,6 +6,7 @@
  * recomputed from the catalogue (a cart holds only variant ids and quantities).
  */
 import { colorByCode, productBySlug, shippingZones, variantById } from "@/data";
+import { canTransition, holdsStock } from "@/domain/order-status";
 import type { CartLine, Order, User } from "@/domain/types";
 import { canPayCashOnDelivery, computeTotals, unitPriceMad, zoneForCountry } from "@/lib/pricing";
 import { chargeTestCard } from "@/lib/test-cards";
@@ -16,12 +17,15 @@ import { hashPassword, verifyPassword } from "../password";
 import {
   addressSchema,
   checkoutSchema,
+  moderationSchema,
+  orderStatusSchema,
   parseInput,
   profileSchema,
   rateSchema,
   reviewSchema,
   signInSchema,
   signUpSchema,
+  stockSchema,
 } from "../schemas";
 import type { StorageDriver } from "../storage";
 import { createSeedDb, DEMO_ACCOUNTS } from "./seed";
@@ -486,6 +490,85 @@ export function createMockApi(options: MockApiOptions): Api {
             return review;
           });
         }),
+    },
+
+    admin: {
+      orders: () =>
+        call(() =>
+          store.read((db) => {
+            requireAdmin(db);
+            return [...db.orders].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+          }),
+        ),
+
+      setOrderStatus: (number, status, note) =>
+        call(() => {
+          const data = parseInput(orderStatusSchema, { number, status, note });
+          return store.write((db) => {
+            requireAdmin(db);
+            const order = db.orders.find((o) => o.number === data.number);
+            if (!order) throw new ApiError("not_found", "Unknown order");
+            if (!canTransition(order.status, data.status)) {
+              throw new ApiError("conflict", "Status change not allowed", {
+                from: order.status,
+                to: data.status,
+              });
+            }
+            // Cancelling releases the stock the order was holding.
+            if (holdsStock(order.status) && !holdsStock(data.status)) {
+              for (const line of order.lines) {
+                db.stock[line.variantId] = (db.stock[line.variantId] ?? 0) + line.quantity;
+              }
+            }
+            order.status = data.status;
+            order.events.push({
+              status: data.status,
+              at: now().toISOString(),
+              ...(data.note && { note: data.note }),
+            });
+            return structuredClone(order);
+          });
+        }),
+
+      setStock: (variantId, stock) =>
+        call(() => {
+          const data = parseInput(stockSchema, { variantId, stock });
+          return store.write((db) => {
+            requireAdmin(db);
+            if (!variantById.has(data.variantId))
+              throw new ApiError("not_found", "Unknown variant");
+            db.stock[data.variantId] = data.stock;
+            return data.stock;
+          });
+        }),
+
+      reviews: () =>
+        call(() =>
+          store.read((db) => {
+            requireAdmin(db);
+            return [...db.reviews].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+          }),
+        ),
+
+      moderateReview: (id, status) =>
+        call(() => {
+          const data = parseInput(moderationSchema, { id, status });
+          return store.write((db) => {
+            requireAdmin(db);
+            const review = db.reviews.find((r) => r.id === data.id);
+            if (!review) throw new ApiError("not_found", "Unknown review");
+            review.status = data.status;
+            return { ...review };
+          });
+        }),
+
+      customers: () =>
+        call(() =>
+          store.read((db) => {
+            requireAdmin(db);
+            return db.users.filter((u) => u.role === "customer").map(publicUser);
+          }),
+        ),
     },
 
     rates: {

@@ -265,7 +265,8 @@
     "noOrders": "Vous n'avez encore rien commandé.",
     "startShopping": "Découvrir la collection",
     "orderLabel": "Commande",
-    "itemCount": "{count, plural, one {# article} other {# articles}}"
+    "itemCount": "{count, plural, one {# article} other {# articles}}",
+    "backOffice": "Ouvrir le back-office"
   },
   "orderStatus": {
     "pending": "En attente",
@@ -425,5 +426,137 @@
     "errorBody": "Veuillez écrire au moins 10 caractères.",
     "errorTitle": "Le titre ne peut dépasser 80 caractères.",
     "errorGeneric": "Impossible d'envoyer votre avis. Veuillez réessayer."
+  },
+  "admin": {
+    "title": "Back-office NOUR",
+    "nav": "Back-office",
+    "sections": {
+      "dashboard": "Tableau de bord",
+      "orders": "Commandes",
+      "products": "Produits et stock",
+      "reviews": "Avis",
+      "settings": "Réglages"
+    },
+    "forbiddenTitle": "Cet espace est réservé à l'équipe NOUR.",
+    "forbiddenBody": "Vous êtes connecté avec un compte client. Pour découvrir le back-office, déconnectez-vous et utilisez le compte admin démo.",
+    "backToAccount": "Retour à votre compte",
+    "dashboard": {
+      "title": "Tableau de bord",
+      "intro": "Les 30 derniers jours, en dirhams. Les commandes en euros et en dollars sont comptées au taux appliqué.",
+      "revenue": "Chiffre d'affaires",
+      "orders": "Commandes",
+      "averageOrder": "Panier moyen",
+      "customers": "Clients",
+      "vsPrevious": "vs 30 jours précédents",
+      "noComparison": "Pas de données antérieures",
+      "toFulfil": "Commandes à traiter",
+      "lowStock": "Variantes en stock faible",
+      "pendingReviews": "Avis à modérer",
+      "revenueChart": "Chiffre d'affaires par jour",
+      "revenueChartNote": "MAD, commandes annulées exclues. Survolez un jour pour le détail.",
+      "ordersCount": "{count, plural, =0 {Aucune commande} one {# commande} other {# commandes}}",
+      "showTable": "Afficher en tableau",
+      "day": "Jour",
+      "topProducts": "Meilleures ventes",
+      "units": "{count, plural, one {# vendu} other {# vendus}}",
+      "noSales": "Aucune vente sur la période.",
+      "recentOrders": "Dernières commandes",
+      "allOrders": "Toutes les commandes"
+    },
+    "orders": {
+      "title": "Commandes",
+      "intro": "Expédiez, livrez ou annulez les commandes. Une annulation avant expédition remet les articles en stock.",
+      "filter": "Filtrer par statut",
+      "filters": {
+        "all": "Toutes",
+        "open": "À traiter",
+        "pending": "En attente",
+        "paid": "Payées",
+        "shipped": "Expédiées",
+        "delivered": "Livrées",
+        "cancelled": "Annulées"
+      },
+      "search": "Rechercher numéro, nom ou e-mail",
+      "number": "Commande",
+      "date": "Date",
+      "customer": "Client",
+      "payment": "Paiement",
+      "status": "Statut",
+      "total": "Total",
+      "card": "Carte",
+      "cod": "Paiement à la livraison",
+      "none": "Aucune commande ne correspond.",
+      "order": "Commande",
+      "close": "Fermer",
+      "update": "Changer le statut",
+      "note": "Note pour l'historique (facultatif)",
+      "notePlaceholder": "ex. numéro de suivi",
+      "markAs": "Passer en « {status} »",
+      "confirmCancel": "Confirmer l'annulation",
+      "cancelNote": "Les articles retourneront en stock. Action irréversible.",
+      "conflict": "Cette commande a changé entre-temps. Vérifiez son statut.",
+      "error": "Impossible de mettre à jour la commande. Veuillez réessayer.",
+      "items": "Articles",
+      "shipping": "Livraison",
+      "inMad": "En dirhams",
+      "account": "Compte client",
+      "guest": "Commande invité",
+      "history": "Historique"
+    },
+    "products": {
+      "title": "Produits et stock",
+      "intro": "Fiches produits, photos et prix sont publiés avec le catalogue. Les stocks sont en direct : les modifications s'appliquent immédiatement à la boutique et au paiement.",
+      "lowOnly": "Stock faible uniquement (≤ {count})",
+      "search": "Rechercher nom ou SKU",
+      "variants": "{count, plural, one {# variante} other {# variantes}}",
+      "lowCount": "{count} en stock faible",
+      "units": "{count, plural, one {# unité} other {# unités}}",
+      "colour": "Couleur",
+      "stockFor": "Stock pour {sku}",
+      "viewInStore": "Voir dans la boutique",
+      "none": "Aucun produit ne correspond."
+    },
+    "reviews": {
+      "title": "Avis",
+      "intro": "Les avis d'acheteurs vérifiés attendent ici leur validation.",
+      "filter": "Filtrer les avis",
+      "tabs": {
+        "pending": "À modérer",
+        "approved": "Publiés",
+        "rejected": "Refusés"
+      },
+      "empty": {
+        "pending": "Rien à modérer. Tout est à jour.",
+        "approved": "Aucun avis publié.",
+        "rejected": "Aucun avis refusé."
+      },
+      "rating": "{rating} sur 5",
+      "approve": "Approuver",
+      "reject": "Refuser",
+      "unpublish": "Dépublier",
+      "error": "Échec. Réessayez."
+    },
+    "settings": {
+      "title": "Réglages",
+      "intro": "Réglages généraux de cette boutique de démonstration.",
+      "rates": "Taux de change",
+      "ratesBody": "Les prix sont fixés en dirhams et convertis pour les clients en euros et en dollars. L'arrondi garde des prix nets.",
+      "updated": "Mis à jour le {date}",
+      "rate": "{currency} pour 1 MAD",
+      "rounding": "Arrondir à",
+      "roundingOptions": {
+        "cent": "Au centime",
+        "tenth": "10 centimes",
+        "whole": "L'unité",
+        "five": "Multiples de 5"
+      },
+      "preview": "{price} devient {converted}",
+      "save": "Enregistrer le taux",
+      "saving": "Enregistrement…",
+      "saved": "Enregistré. Les prix de la boutique utilisent désormais ce taux.",
+      "error": "Saisissez un taux supérieur à 0.",
+      "demo": "Données de démo",
+      "demoBody": "Tout dans cette boutique est stocké dans votre navigateur. Réinitialisez pour retrouver les commandes, stocks, avis et taux d'origine."
+    }
   }
 }

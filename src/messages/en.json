@@ -265,7 +265,8 @@
     "noOrders": "You haven't ordered anything yet.",
     "startShopping": "Start with the collection",
     "orderLabel": "Order",
-    "itemCount": "{count, plural, one {# item} other {# items}}"
+    "itemCount": "{count, plural, one {# item} other {# items}}",
+    "backOffice": "Open the back office"
   },
   "orderStatus": {
     "pending": "Pending",
@@ -425,5 +426,137 @@
     "errorBody": "Please write at least 10 characters.",
     "errorTitle": "The title can be up to 80 characters.",
     "errorGeneric": "Couldn't submit your review. Please try again."
+  },
+  "admin": {
+    "title": "NOUR back office",
+    "nav": "Back office",
+    "sections": {
+      "dashboard": "Dashboard",
+      "orders": "Orders",
+      "products": "Products & stock",
+      "reviews": "Reviews",
+      "settings": "Settings"
+    },
+    "forbiddenTitle": "This area is for the NOUR team.",
+    "forbiddenBody": "You're signed in with a customer account. To explore the back office, sign out and use the demo admin account.",
+    "backToAccount": "Back to your account",
+    "dashboard": {
+      "title": "Dashboard",
+      "intro": "The last 30 days, in dirhams. Orders in euros and dollars are counted at the rate they were charged.",
+      "revenue": "Revenue",
+      "orders": "Orders",
+      "averageOrder": "Average order",
+      "customers": "Customers",
+      "vsPrevious": "vs previous 30 days",
+      "noComparison": "No earlier data to compare",
+      "toFulfil": "Orders to fulfil",
+      "lowStock": "Variants low on stock",
+      "pendingReviews": "Reviews to moderate",
+      "revenueChart": "Revenue per day",
+      "revenueChartNote": "MAD, cancelled orders excluded. Hover a day for details.",
+      "ordersCount": "{count, plural, =0 {No orders} one {# order} other {# orders}}",
+      "showTable": "Show as a table",
+      "day": "Day",
+      "topProducts": "Best sellers",
+      "units": "{count, plural, one {# sold} other {# sold}}",
+      "noSales": "No sales in this period.",
+      "recentOrders": "Latest orders",
+      "allOrders": "All orders"
+    },
+    "orders": {
+      "title": "Orders",
+      "intro": "Ship, deliver or cancel orders. Cancelling before shipping puts the items back in stock.",
+      "filter": "Filter by status",
+      "filters": {
+        "all": "All",
+        "open": "To fulfil",
+        "pending": "Pending",
+        "paid": "Paid",
+        "shipped": "Shipped",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled"
+      },
+      "search": "Search number, name or email",
+      "number": "Order",
+      "date": "Date",
+      "customer": "Customer",
+      "payment": "Payment",
+      "status": "Status",
+      "total": "Total",
+      "card": "Card",
+      "cod": "Cash on delivery",
+      "none": "No orders match.",
+      "order": "Order",
+      "close": "Close",
+      "update": "Update status",
+      "note": "Note for the history (optional)",
+      "notePlaceholder": "e.g. tracking number",
+      "markAs": "Mark as {status}",
+      "confirmCancel": "Confirm cancellation",
+      "cancelNote": "The items will go back into stock. This can't be undone.",
+      "conflict": "This order changed in the meantime. Please check its status.",
+      "error": "Couldn't update the order. Please try again.",
+      "items": "Items",
+      "shipping": "Delivery",
+      "inMad": "In dirhams",
+      "account": "Customer account",
+      "guest": "Guest checkout",
+      "history": "History"
+    },
+    "products": {
+      "title": "Products & stock",
+      "intro": "Product pages, photography and prices are published with the catalogue. Stock levels are live: changes apply to the store and checkout immediately.",
+      "lowOnly": "Only show low stock (≤ {count})",
+      "search": "Search name or SKU",
+      "variants": "{count, plural, one {# variant} other {# variants}}",
+      "lowCount": "{count} low",
+      "units": "{count, plural, one {# unit} other {# units}}",
+      "colour": "Colour",
+      "stockFor": "Stock for {sku}",
+      "viewInStore": "View in the store",
+      "none": "No products match."
+    },
+    "reviews": {
+      "title": "Reviews",
+      "intro": "Reviews from verified buyers wait here until they're approved.",
+      "filter": "Filter reviews",
+      "tabs": {
+        "pending": "To moderate",
+        "approved": "Published",
+        "rejected": "Rejected"
+      },
+      "empty": {
+        "pending": "Nothing to moderate. All caught up.",
+        "approved": "No published reviews.",
+        "rejected": "No rejected reviews."
+      },
+      "rating": "{rating} out of 5",
+      "approve": "Approve",
+      "reject": "Reject",
+      "unpublish": "Unpublish",
+      "error": "Couldn't update. Try again."
+    },
+    "settings": {
+      "title": "Settings",
+      "intro": "Store-wide settings for this demo.",
+      "rates": "Exchange rates",
+      "ratesBody": "Prices are set in dirhams and converted for euro and dollar shoppers. Rounding keeps prices clean.",
+      "updated": "Updated {date}",
+      "rate": "{currency} per 1 MAD",
+      "rounding": "Round to",
+      "roundingOptions": {
+        "cent": "The cent",
+        "tenth": "10 cents",
+        "whole": "Whole units",
+        "five": "Multiples of 5"
+      },
+      "preview": "{price} becomes {converted}",
+      "save": "Save rate",
+      "saving": "Saving…",
+      "saved": "Saved. Prices across the store now use this rate.",
+      "error": "Enter a rate above 0.",
+      "demo": "Demo data",
+      "demoBody": "Everything in this store lives in your browser. Reset to restore the original orders, stock, reviews and rates."
+    }
   }
 }

@@ -85,6 +85,22 @@ export const rateSchema = z.object({
   rounding: z.int().positive().max(10_000),
 });
 
+export const orderStatusSchema = z.object({
+  number: z.string().min(1).max(20),
+  status: z.enum(["pending", "paid", "shipped", "delivered", "cancelled"]),
+  note: optionalText(200),
+});
+
+export const stockSchema = z.object({
+  variantId: z.string().min(1),
+  stock: z.int().min(0).max(9999),
+});
+
+export const moderationSchema = z.object({
+  id: z.string().min(1),
+  status: z.enum(["approved", "rejected"]),
+});
+
 export type SignUpInput = z.input<typeof signUpSchema>;
 export type SignInInput = z.input<typeof signInSchema>;
 export type ProfileInput = z.input<typeof profileSchema>;
