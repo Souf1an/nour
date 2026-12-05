@@ -38,12 +38,18 @@
   },
   "home": {
     "heroEyebrow": "Autumn–Winter 2026",
-    "heroTitle": "Light, line and linen.",
+    "heroTitle": "Light, line <em>and linen.</em>",
     "heroBody": "A wardrobe of quiet essentials, cut between Casablanca and Paris in natural fibres that soften with every wear.",
     "heroCta": "Discover the collection",
-    "heroImageCaption": "Campaign imagery arrives with the catalogue.",
+    "spreadEyebrow": "The collection",
+    "spreadQuote": "Clothes that hold the light.",
+    "spreadBody": "Washed linen, brushed wool and raw silk — chosen for the way they move, and the way afternoon light falls across them.",
+    "spreadCta": "Shop new in",
+    "spreadCaptionLarge": "Linen tailoring",
+    "spreadCaptionSmall": "Studies in light",
     "categoriesTitle": "Shop by category",
     "statement": "We make fewer things, and we make them to last — garments chosen for their fabric, their cut and the light they hold.",
+    "valuesTitle": "The house",
     "values": {
       "fibresTitle": "Natural fibres",
       "fibresBody": "Linen, wool, cotton and silk, sourced from mills we know by name.",
@@ -51,6 +57,16 @@
       "runsBody": "Produced in limited quantities to avoid overstock and waste.",
       "deliveryTitle": "Delivered with care",
       "deliveryBody": "Card or cash on delivery across Morocco, and tracked shipping worldwide."
+    },
+    "images": {
+      "hero": "A woman in a light skirt walks across sunlit pavement, her long shadow stretching beside her.",
+      "spreadLarge": "A person in a cream linen suit walks down a sunlit corridor.",
+      "spreadSmall": "The shadow of a plant falls across a sheer linen curtain.",
+      "outerwear": "A woman in a camel wool coat stands in front of a stone arch.",
+      "knitwear": "A cream mohair sweater hangs on a hanger by a bright window.",
+      "shirts": "A woman in a white linen shirt in golden evening light.",
+      "trousers": "A woman in beige trousers and a cream knit stands against a deep red wall.",
+      "accessories": "A beige leather shoulder bag on a wooden block beside white coral."
     }
   },
   "footer": {

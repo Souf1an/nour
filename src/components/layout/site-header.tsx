@@ -1,6 +1,6 @@
 import { SearchIcon, ShoppingBagIcon } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
-import { Wordmark } from "@/components/brand/wordmark";
+import { Wordmark } from "@/components/brand/logo";
 import { Link } from "@/i18n/navigation";
 import { CurrencySwitcherServer } from "./currency-switcher-server";
 import { LocaleSwitcher } from "./locale-switcher";

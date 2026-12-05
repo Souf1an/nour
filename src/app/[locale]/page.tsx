@@ -1,98 +1,185 @@
 import { ArrowRightIcon } from "lucide-react";
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import { CrescentMark } from "@/components/brand/logo";
 import { buttonVariants } from "@/components/ui/button";
+import { editorialImages } from "@/content/editorial-images";
 import { Link } from "@/i18n/navigation";
 import { initLocale } from "@/i18n/server";
 
+const categories = ["outerwear", "knitwear", "shirts", "trousers", "accessories"] as const;
+const values = ["fibres", "runs", "delivery"] as const;
+
 /**
- * Phase 1 home: establishes the editorial layout and type scale.
- * The tonal panels are stand-ins for campaign photography, which arrives with the
- * seeded catalogue (Phase 2) and real product data (Phase 3).
+ * Editorial home page: full-bleed hero, asymmetric magazine spread, category strip,
+ * an ink statement band, and the house values. Product data replaces the editorial
+ * links in Phase 3 (featured products, new arrivals).
  */
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   await initLocale(params);
   const t = await getTranslations("home");
   const tNav = await getTranslations("nav");
-
-  const categories = [
-    { key: "outerwear", tone: "from-[oklch(0.86_0.02_70)] to-[oklch(0.78_0.025_60)]" },
-    { key: "knitwear", tone: "from-[oklch(0.9_0.015_85)] to-[oklch(0.83_0.02_80)]" },
-    { key: "accessories", tone: "from-[oklch(0.8_0.03_50)] to-[oklch(0.7_0.04_45)]" },
-  ] as const;
-
-  const values = ["fibres", "runs", "delivery"] as const;
+  const img = editorialImages;
 
   return (
     <>
-      {/* Hero */}
-      <section className="container-page grid gap-10 pt-10 pb-20 md:grid-cols-12 md:items-end md:gap-8 md:pt-16 lg:pb-28">
-        <div className="md:col-span-5 md:pb-6 lg:col-span-4">
-          <p className="label-caps text-muted-foreground">{t("heroEyebrow")}</p>
-          <h1 className="mt-6 text-display text-[3.25rem] sm:text-[4.5rem] lg:text-[5.5rem]">
-            {t("heroTitle")}
+      {/* ── Hero: full-bleed photograph, oversized headline ── */}
+      <section className="relative isolate flex h-[calc(100svh-var(--header-height)-2.25rem)] min-h-[36rem] items-end overflow-hidden bg-ink text-paper">
+        <Image
+          src={img.hero.src}
+          alt={t(`images.${img.hero.altKey}`)}
+          fill
+          priority
+          sizes="100vw"
+          className="-z-10 object-cover"
+          style={{ objectPosition: img.hero.focus }}
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/85 via-ink/40 via-45% to-ink/0"
+        />
+        <div className="container-page pb-10 sm:pb-14 lg:pb-16">
+          <p className="label-caps text-paper/80">{t("heroEyebrow")}</p>
+          <h1 className="mt-5 max-w-[11ch] text-display text-[clamp(3.75rem,12.5vw,11.5rem)] [&_em]:font-normal">
+            {t.rich("heroTitle", { em: (chunks) => <em>{chunks}</em> })}
           </h1>
-          <p className="mt-6 max-w-sm text-[0.9375rem] leading-relaxed text-muted-foreground">
-            {t("heroBody")}
-          </p>
-          <Link href="/shop" className={buttonVariants({ size: "xl", className: "mt-10" })}>
-            {t("heroCta")}
-            <ArrowRightIcon aria-hidden className="size-4 rtl:rotate-180" strokeWidth={1.5} />
-          </Link>
-        </div>
-        <figure className="md:col-span-7 lg:col-span-7 lg:col-start-6">
-          <div className="relative aspect-[4/5] overflow-hidden bg-gradient-to-b from-[oklch(0.9_0.018_80)] to-[oklch(0.8_0.03_60)] sm:aspect-[5/4] md:aspect-[4/5] lg:aspect-[5/6]">
-            <span
-              aria-hidden
-              className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[oklch(0.72_0.035_55)]/40 to-transparent"
-            />
+          <div className="mt-8 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+            <p className="max-w-sm text-[0.9375rem] leading-relaxed text-paper/85">
+              {t("heroBody")}
+            </p>
+            <Link
+              href="/shop"
+              className={buttonVariants({
+                size: "xl",
+                variant: "inverse",
+                className: "self-start",
+              })}
+            >
+              {t("heroCta")}
+              <ArrowRightIcon aria-hidden className="size-4 rtl:rotate-180" strokeWidth={1.5} />
+            </Link>
           </div>
-          <figcaption className="mt-3 text-xs text-muted-foreground">
-            {t("heroImageCaption")}
-          </figcaption>
-        </figure>
+        </div>
       </section>
 
-      {/* Categories */}
-      <section aria-labelledby="categories-title" className="container-page">
-        <div className="flex items-end justify-between border-t border-line pt-6">
-          <h2 id="categories-title" className="label-caps">
+      {/* ── Collection spread: asymmetric, magazine-style ── */}
+      <section className="container-page grid gap-x-8 gap-y-14 py-24 md:grid-cols-12 lg:py-36">
+        <figure className="reveal md:col-span-7">
+          <div className="relative aspect-[4/5] overflow-hidden bg-sand">
+            <Image
+              src={img.spreadLarge.src}
+              alt={t(`images.${img.spreadLarge.altKey}`)}
+              fill
+              sizes="(min-width: 768px) 58vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <figcaption className="mt-4 flex gap-4 label-caps text-muted-foreground">
+            <span className="tabular-nums">01</span>
+            <span>{t("spreadCaptionLarge")}</span>
+          </figcaption>
+        </figure>
+
+        <div className="flex flex-col md:col-span-5 md:col-start-8">
+          <div className="reveal md:pt-16">
+            <p className="label-caps text-muted-foreground">{t("spreadEyebrow")}</p>
+            {/* Italic is a Latin convention; Arabic stays upright. */}
+            <blockquote className="mt-6 text-display text-[clamp(2.75rem,5.5vw,5rem)] italic [&:lang(ar)]:not-italic">
+              {t("spreadQuote")}
+            </blockquote>
+            <p className="mt-8 max-w-sm text-[0.9375rem] leading-relaxed text-muted-foreground">
+              {t("spreadBody")}
+            </p>
+            <Link
+              href="/shop?sort=newest"
+              className="mt-8 inline-flex items-center gap-2 link-underline pb-1 label-caps"
+            >
+              {t("spreadCta")}
+              <ArrowRightIcon aria-hidden className="size-3.5 rtl:rotate-180" strokeWidth={1.5} />
+            </Link>
+          </div>
+          <figure className="mt-16 w-3/5 reveal self-end md:mt-auto">
+            <div className="relative aspect-[3/4] overflow-hidden bg-sand">
+              <Image
+                src={img.spreadSmall.src}
+                alt={t(`images.${img.spreadSmall.altKey}`)}
+                fill
+                sizes="(min-width: 768px) 25vw, 60vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-4 flex gap-4 label-caps text-muted-foreground">
+              <span className="tabular-nums">02</span>
+              <span>{t("spreadCaptionSmall")}</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* ── Category strip: swipeable on mobile, five columns on desktop ── */}
+      <section aria-labelledby="categories-title" className="pb-24 lg:pb-36">
+        <div className="container-page flex items-end justify-between gap-6">
+          <h2 id="categories-title" className="text-display text-[clamp(2.25rem,4vw,3.5rem)]">
             {t("categoriesTitle")}
           </h2>
-          <Link href="/shop" className="link-underline label-caps text-muted-foreground">
+          <Link href="/shop" className="shrink-0 link-underline pb-1 label-caps">
             {tNav("shopAll")}
           </Link>
         </div>
-        <ul className="mt-8 grid gap-x-4 gap-y-10 sm:grid-cols-3">
-          {categories.map((c) => (
-            <li key={c.key}>
-              <Link href={`/c/${c.key}`} className="group block">
-                <div className="overflow-hidden">
-                  <div
-                    className={`aspect-[4/5] bg-gradient-to-b ${c.tone} transition-transform duration-700 ease-(--ease-out-soft) group-hover:scale-[1.03]`}
+        <ul className="mt-10 flex snap-x snap-mandatory scroll-ps-4 [scrollbar-width:none] gap-3 overflow-x-auto px-4 sm:scroll-ps-6 sm:px-6 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-10">
+          {categories.map((key, i) => {
+            const image = img[key];
+            return (
+              <li key={key} className="w-[72vw] shrink-0 snap-start sm:w-[42vw] lg:w-auto">
+                <Link
+                  href={`/c/${key}`}
+                  className="group relative block aspect-[3/4] overflow-hidden bg-sand"
+                >
+                  <Image
+                    src={image.src}
+                    alt={t(`images.${image.altKey}`)}
+                    fill
+                    sizes="(min-width: 1024px) 20vw, (min-width: 640px) 42vw, 72vw"
+                    className="object-cover transition-transform duration-[900ms] ease-(--ease-out-soft) group-hover:scale-[1.04]"
                   />
-                </div>
-                <p className="mt-4 text-display text-2xl">{tNav(c.key)}</p>
-              </Link>
-            </li>
-          ))}
+                  <span
+                    aria-hidden
+                    className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/0 to-ink/0"
+                  />
+                  <span className="absolute start-4 top-4 label-caps text-paper tabular-nums">
+                    0{i + 1}
+                  </span>
+                  <span className="absolute start-4 end-4 bottom-4 text-display text-[2rem] text-paper lg:text-[clamp(1.375rem,2.1vw,2rem)]">
+                    {tNav(key)}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
-      {/* Statement */}
-      <section className="container-page py-24 sm:py-36">
-        <p className="mx-auto max-w-4xl text-center text-display text-[2rem] sm:text-[2.75rem] lg:text-[3.25rem]">
-          {t("statement")}
-        </p>
+      {/* ── Statement band: the one ink moment on the page ── */}
+      <section className="bg-ink py-28 text-paper sm:py-40">
+        <div className="container-page reveal text-center">
+          <CrescentMark strokeWidth={3} className="mx-auto size-10 text-paper/90" />
+          <p className="mx-auto mt-10 max-w-5xl text-display text-[clamp(2rem,4.8vw,4.5rem)]">
+            {t("statement")}
+          </p>
+        </div>
       </section>
 
-      {/* Values */}
-      <section className="container-page">
-        <ul className="grid gap-10 border-t border-line pt-10 sm:grid-cols-3 sm:gap-8">
+      {/* ── House values ── */}
+      <section aria-labelledby="values-title" className="container-page pt-24 lg:pt-32">
+        <h2 id="values-title" className="label-caps text-muted-foreground">
+          {t("valuesTitle")}
+        </h2>
+        <ul className="mt-10 grid gap-12 sm:grid-cols-3 sm:gap-8">
           {values.map((v, i) => (
-            <li key={v}>
-              <p className="label-caps text-muted-foreground tabular-nums">0{i + 1}</p>
-              <h3 className="mt-4 text-display text-2xl">{t(`values.${v}Title`)}</h3>
-              <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
+            <li key={v} className="reveal border-t border-ink pt-6">
+              <p className="text-display text-6xl tabular-nums">0{i + 1}</p>
+              <h3 className="mt-6 text-display text-3xl">{t(`values.${v}Title`)}</h3>
+              <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
                 {t(`values.${v}Body`)}
               </p>
             </li>

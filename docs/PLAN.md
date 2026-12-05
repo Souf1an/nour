@@ -10,6 +10,9 @@ This document records the agreed plan and the decisions behind it. It is updated
 | Topic            | Decision                                                                                                                                                                |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Brand            | **NOUR** (نور, "light")                                                                                                                                                 |
+| Logo             | Crescent of light: a ring with a lit crescent, used as the O of the wordmark and as the favicon                                                                         |
+| Typography       | Bodoni Moda (display) + Inter Tight (UI/body); Arabic: Amiri (display) + IBM Plex Sans Arabic (UI/body)                                                                 |
+| Art direction    | Bold editorial: full-bleed photography, oversized didone headlines, asymmetric spreads, one ink band; warm bone/ink/clay palette                                        |
 | Stack            | Next.js 16 (App Router, Cache Components, Server Actions) · TypeScript strict · Supabase · Tailwind v4 + shadcn/ui (Base UI) · next-intl · Stripe Checkout (test) · Zod |
 | Base currency    | **MAD**, stored as integer centimes. EUR/USD converted with admin-editable rates + per-currency rounding                                                                |
 | Locale           | Detected from the browser (`Accept-Language`), fallback **English**, choice remembered in the `NEXT_LOCALE` cookie. URLs always prefixed: `/en`, `/fr`, `/ar`           |

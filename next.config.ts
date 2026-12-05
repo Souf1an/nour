@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     remotePatterns: [
+      // Editorial imagery (Unsplash CDN). Removed once images move to Storage in Phase 2.
+      { protocol: "https", hostname: "images.unsplash.com", pathname: "/photo-*" },
       // Supabase Storage (product images). Hostname is project-specific,
       // so we allow any Supabase project; narrow it once the project exists.
       { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" },

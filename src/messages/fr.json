@@ -38,12 +38,18 @@
   },
   "home": {
     "heroEyebrow": "Automne–Hiver 2026",
-    "heroTitle": "Lumière, ligne et lin.",
+    "heroTitle": "Lumière, ligne <em>et lin.</em>",
     "heroBody": "Une garde-robe d’essentiels discrets, coupés entre Casablanca et Paris dans des fibres naturelles qui s’adoucissent à chaque port.",
     "heroCta": "Découvrir la collection",
-    "heroImageCaption": "Les images de campagne arrivent avec le catalogue.",
+    "spreadEyebrow": "La collection",
+    "spreadQuote": "Des vêtements qui retiennent la lumière.",
+    "spreadBody": "Lin lavé, laine brossée et soie brute — choisis pour leur tombé, et pour la façon dont la lumière de l’après-midi les traverse.",
+    "spreadCta": "Voir les nouveautés",
+    "spreadCaptionLarge": "Tailleur en lin",
+    "spreadCaptionSmall": "Études de lumière",
     "categoriesTitle": "Acheter par catégorie",
     "statement": "Nous fabriquons moins, et nous fabriquons pour durer — des pièces choisies pour leur matière, leur coupe et la lumière qu’elles retiennent.",
+    "valuesTitle": "La maison",
     "values": {
       "fibresTitle": "Fibres naturelles",
       "fibresBody": "Lin, laine, coton et soie, issus de filatures que nous connaissons par leur nom.",
@@ -51,6 +57,16 @@
       "runsBody": "Produites en quantités limitées pour éviter les surplus et le gaspillage.",
       "deliveryTitle": "Livré avec soin",
       "deliveryBody": "Paiement par carte ou à la livraison partout au Maroc, envoi suivi dans le monde entier."
+    },
+    "images": {
+      "hero": "Une femme en jupe claire marche sur un trottoir ensoleillé, sa longue ombre à ses côtés.",
+      "spreadLarge": "Une personne en costume de lin crème marche dans un couloir baigné de soleil.",
+      "spreadSmall": "L’ombre d’une plante se dessine sur un rideau de lin transparent.",
+      "outerwear": "Une femme en manteau de laine camel devant une arche de pierre.",
+      "knitwear": "Un pull en mohair crème suspendu à un cintre près d’une fenêtre lumineuse.",
+      "shirts": "Une femme en chemise de lin blanche dans la lumière dorée du soir.",
+      "trousers": "Une femme en pantalon beige et maille crème devant un mur rouge profond.",
+      "accessories": "Un sac porté épaule en cuir beige posé sur un bloc de bois, à côté de corail blanc."
     }
   },
   "footer": {
