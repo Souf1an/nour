@@ -86,12 +86,7 @@ export function ReviewsSection({ slug, name }: { slug: string; name: string }) {
           {reviews === null ? (
             <div aria-hidden className="mt-6 h-32 animate-pulse bg-sand/60" />
           ) : count > 0 ? (
-            <>
-              <Summary reviews={reviews} average={average} />
-              <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-                {t("sampleNote")}
-              </p>
-            </>
+            <Summary reviews={reviews} average={average} />
           ) : (
             <p className="mt-4 text-sm text-muted-foreground">{t("none")}</p>
           )}

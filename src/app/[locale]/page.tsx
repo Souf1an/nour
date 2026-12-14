@@ -75,8 +75,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         />
         <div className="container-page pb-10 sm:pb-14 lg:pb-16">
           <p className="label-caps text-paper/80">{t("heroEyebrow")}</p>
-          <h1 className="mt-5 max-w-[14ch] text-display text-[clamp(3.25rem,9.5vw,9rem)]">
-            {t("heroTitle")}
+          <h1 className="mt-5 max-w-[11ch] text-display text-[clamp(3.75rem,12.5vw,11.5rem)] [&_em]:font-normal">
+            {t.rich("heroTitle", { em: (chunks) => <em>{chunks}</em> })}
           </h1>
           <div className="mt-8 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
             <p className="max-w-sm text-[0.9375rem] leading-relaxed text-paper/85">
@@ -98,7 +98,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* ── Collection spread: asymmetric, magazine-style ── */}
-      <section className="container-page grid gap-x-8 gap-y-14 pt-20 pb-16 md:grid-cols-12 lg:pt-32 lg:pb-24">
+      <section className="container-page grid gap-x-8 gap-y-14 py-24 md:grid-cols-12 lg:py-36">
         <figure className="reveal md:col-span-7">
           <div className="relative aspect-[4/5] overflow-hidden bg-sand">
             <Image
@@ -118,7 +118,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <div className="flex flex-col md:col-span-5 md:col-start-8">
           <div className="reveal md:pt-16">
             <p className="label-caps text-muted-foreground">{t("spreadEyebrow")}</p>
-            <blockquote className="mt-6 text-display text-[clamp(2.75rem,5.5vw,5rem)]">
+            {/* Italic is a Latin convention; Arabic stays upright. */}
+            <blockquote className="mt-6 text-display text-[clamp(2.75rem,5.5vw,5rem)] italic [&:lang(ar)]:not-italic">
               {t("spreadQuote")}
             </blockquote>
             <p className="mt-8 max-w-sm text-[0.9375rem] leading-relaxed text-muted-foreground">
@@ -151,7 +152,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* ── The edit: featured pieces (prices stream in with the currency cookie) ── */}
-      <section aria-labelledby="edit-title" className="pb-20 lg:pb-28">
+      <section aria-labelledby="edit-title" className="pb-24 lg:pb-36">
         <div className="container-page flex items-end justify-between gap-6">
           <div>
             <p className="label-caps text-muted-foreground">{t("editEyebrow")}</p>
@@ -171,7 +172,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* ── Category strip: swipeable on mobile, five columns on desktop ── */}
-      <section aria-labelledby="categories-title" className="pb-28 lg:pb-44">
+      <section aria-labelledby="categories-title" className="pb-24 lg:pb-36">
         <div className="container-page flex items-end justify-between gap-6">
           <h2 id="categories-title" className="text-display text-[clamp(2.25rem,4vw,3.5rem)]">
             {t("categoriesTitle")}
@@ -223,30 +224,22 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      {/* ── House notes: an index, not a row of cards ── */}
-      <section
-        aria-labelledby="values-title"
-        className="container-page grid gap-x-8 gap-y-8 pt-16 md:grid-cols-12 lg:pt-20"
-      >
-        <h2 id="values-title" className="label-caps text-muted-foreground md:col-span-3">
+      {/* ── House values ── */}
+      <section aria-labelledby="values-title" className="container-page pt-24 lg:pt-32">
+        <h2 id="values-title" className="label-caps text-muted-foreground">
           {t("valuesTitle")}
         </h2>
-        <ol className="border-t border-ink md:col-span-9">
+        <ul className="mt-10 grid gap-12 sm:grid-cols-3 sm:gap-8">
           {values.map((v, i) => (
-            <li
-              key={v}
-              className="grid reveal gap-x-8 gap-y-2 border-b border-line py-6 sm:grid-cols-12 sm:items-baseline"
-            >
-              <span className="label-caps text-muted-foreground tabular-nums sm:col-span-1">
-                0{i + 1}
-              </span>
-              <h3 className="text-display text-3xl sm:col-span-5">{t(`values.${v}Title`)}</h3>
-              <p className="max-w-sm text-sm leading-relaxed text-muted-foreground sm:col-span-6">
+            <li key={v} className="reveal border-t border-ink pt-6">
+              <p className="text-display text-6xl tabular-nums">0{i + 1}</p>
+              <h3 className="mt-6 text-display text-3xl">{t(`values.${v}Title`)}</h3>
+              <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
                 {t(`values.${v}Body`)}
               </p>
             </li>
           ))}
-        </ol>
+        </ul>
       </section>
     </>
   );

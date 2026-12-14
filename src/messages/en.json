@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "NOUR · Linen and wool clothing from Casablanca",
-    "description": "Linen and wool clothing designed in Casablanca and made in small runs, to be worn for years rather than a season."
+    "title": "NOUR — Modern essentials",
+    "description": "Modern essentials cut between Casablanca and Paris. Linen, wool and light — considered clothing made to outlast seasons."
   },
   "a11y": {
     "skipToContent": "Skip to content",
     "primaryNav": "Main navigation",
     "footerNav": "Footer navigation",
-    "home": "NOUR, home"
+    "home": "NOUR — home"
   },
   "header": {
     "announcement": "Free delivery in Morocco on orders over {amount}",
@@ -39,21 +39,21 @@
   },
   "home": {
     "heroEyebrow": "Autumn–Winter 2026",
-    "heroTitle": "Linen and wool, cut in Casablanca.",
+    "heroTitle": "Light, line <em>and linen.</em>",
     "heroBody": "A wardrobe of quiet essentials, cut between Casablanca and Paris in natural fibres that soften with every wear.",
-    "heroCta": "Shop the collection",
+    "heroCta": "Discover the collection",
     "spreadEyebrow": "The collection",
     "spreadQuote": "Clothes that hold the light.",
-    "spreadBody": "Washed linen and brushed wool, chosen for the way they move and the way afternoon light falls across them.",
+    "spreadBody": "Washed linen, brushed wool and raw silk — chosen for the way they move, and the way afternoon light falls across them.",
     "spreadCta": "Shop new in",
     "spreadCaptionLarge": "Linen tailoring",
     "spreadCaptionSmall": "Studies in light",
     "categoriesTitle": "Shop by category",
-    "statement": "We make fewer things, and we make them to last. Every piece starts with the fabric.",
+    "statement": "We make fewer things, and we make them to last — garments chosen for their fabric, their cut and the light they hold.",
     "valuesTitle": "The house",
     "values": {
       "fibresTitle": "Natural fibres",
-      "fibresBody": "Each product page lists the exact fibre and how to care for it.",
+      "fibresBody": "Linen, wool, cotton and silk, sourced from mills we know by name.",
       "runsTitle": "Small runs",
       "runsBody": "Produced in limited quantities to avoid overstock and waste.",
       "deliveryTitle": "Delivered with care",
@@ -73,7 +73,7 @@
     "editTitle": "The edit"
   },
   "footer": {
-    "tagline": "Linen and wool clothing, designed in Casablanca.",
+    "tagline": "Modern essentials, cut between Casablanca and Paris.",
     "shop": "Shop",
     "help": "Help",
     "house": "The house",
@@ -84,7 +84,7 @@
     "story": "Our story",
     "materials": "Materials & care",
     "preferences": "Preferences",
-    "rights": "© {year} NOUR. A portfolio project, not a real store."
+    "rights": "© {year} NOUR. A portfolio project — not a real store."
   },
   "notFound": {
     "eyebrow": "Error 404",
@@ -125,7 +125,7 @@
     "clearAll": "Clear all",
     "removeFilter": "Remove filter: {label}",
     "showResults": "{count, plural, =0 {No results} one {Show # piece} other {Show # pieces}}",
-    "emptyTitle": "Nothing matches yet.",
+    "emptyTitle": "Nothing matches — yet.",
     "emptyBody": "Try removing a filter or two to see more of the collection.",
     "emptyCta": "Clear filters"
   },
@@ -208,7 +208,7 @@
   },
   "auth": {
     "signInTitle": "Sign in",
-    "signInIntro": "Track your orders and keep your bag between visits.",
+    "signInIntro": "Track orders, save addresses and keep your bag across visits.",
     "signUpTitle": "Create an account",
     "signUpIntro": "It takes a minute. Anything already in your bag comes with you.",
     "name": "Full name",
@@ -425,8 +425,7 @@
     "errorRating": "Please choose a rating.",
     "errorBody": "Please write at least 10 characters.",
     "errorTitle": "The title can be up to 80 characters.",
-    "errorGeneric": "Couldn't submit your review. Please try again.",
-    "sampleNote": "This is a demo store: the reviews were written as sample content, and new ones stay in your browser."
+    "errorGeneric": "Couldn't submit your review. Please try again."
   },
   "admin": {
     "title": "NOUR back office",

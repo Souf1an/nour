@@ -74,7 +74,7 @@ function OrderView({ number, placed }: { number: string; placed: boolean }) {
 
   return (
     <>
-      <title>{`${t("order")} ${order.number} · NOUR`}</title>
+      <title>{`${t("order")} ${order.number} — NOUR`}</title>
       <header className="border-b border-line pb-10">
         {placed && (
           <p className="mb-6 inline-flex items-center gap-2 bg-ink px-3 py-1.5 text-sm text-paper">

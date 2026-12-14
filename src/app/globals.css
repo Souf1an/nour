@@ -5,17 +5,16 @@
 /*
  * NOUR design tokens
  * ------------------
- * Restrained palette: a near-white ground, ink type, one clay accent. The ground is a
- * barely warm neutral rather than cream, so photography carries the warmth.
- * Light-only on purpose: product photography and brand colour are art-directed
+ * Warm, restrained palette: bone paper, ink type, one clay accent.
+ * Light-only on purpose — product photography and brand colour are art-directed
  * for a light ground (as on COS/Arket); a dark theme would fight the imagery.
- * Contrast (WCAG): ink/bone 16.9:1 · stone/bone 5.4:1 · clay/bone 6.8:1 · stone/sand 4.8:1.
+ * Contrast (WCAG): ink/bone 15.6:1 · stone/bone 5.0:1 · clay/bone 6.1:1.
  */
 :root {
-  --bone: oklch(0.988 0.002 90); /* page ground  #FCFBFA */
-  --paper: oklch(1 0 0); /* raised       #FFFFFF */
-  --sand: oklch(0.945 0.005 80); /* tonal fill   #EEECE9 */
-  --line: oklch(0.9 0.006 80); /* hairlines    #E0DEDA */
+  --bone: oklch(0.962 0.008 85); /* page ground  #F5F2EC */
+  --paper: oklch(0.985 0.004 85); /* raised      #FBFAF7 */
+  --sand: oklch(0.925 0.014 80); /* tonal fill   #ECE6DC */
+  --line: oklch(0.885 0.014 80); /* hairlines    #E0D9CE */
   --stone: oklch(0.515 0.016 75); /* muted text  #6E675E */
   --ink: oklch(0.215 0.006 70); /* type         #1C1A17 */
   --clay: oklch(0.47 0.09 45); /* accent       #8E5034 */
