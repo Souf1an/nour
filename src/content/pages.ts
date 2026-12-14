@@ -352,6 +352,7 @@ export const contactDetails = {
   phone: "+212 522 000 000",
   address: ["12 Rue de la Liberté", "20000 Casablanca"],
   country: { en: "Morocco", fr: "Maroc", ar: "المغرب" } satisfies Localized<string>,
+  city: { en: "Casablanca", fr: "Casablanca", ar: "الدار البيضاء" } satisfies Localized<string>,
 };
 
 export const aboutPage: Localized<InfoPage> = {

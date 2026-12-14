@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "NOUR — Essentiels modernes",
-    "description": "Des essentiels modernes coupés entre Casablanca et Paris. Lin, laine et lumière — des vêtements pensés pour durer au-delà des saisons."
+    "title": "NOUR · Vêtements en lin et en laine de Casablanca",
+    "description": "Des vêtements en lin et en laine dessinés à Casablanca et produits en petites séries, pour être portés des années plutôt qu’une saison."
   },
   "a11y": {
     "skipToContent": "Aller au contenu",
     "primaryNav": "Navigation principale",
     "footerNav": "Navigation du pied de page",
-    "home": "NOUR — accueil"
+    "home": "NOUR, accueil"
   },
   "header": {
     "announcement": "Livraison offerte au Maroc dès {amount} d’achat",
@@ -39,21 +39,21 @@
   },
   "home": {
     "heroEyebrow": "Automne–Hiver 2026",
-    "heroTitle": "Lumière, ligne <em>et lin.</em>",
+    "heroTitle": "Lin et laine, coupés à Casablanca.",
     "heroBody": "Une garde-robe d’essentiels discrets, coupés entre Casablanca et Paris dans des fibres naturelles qui s’adoucissent à chaque port.",
-    "heroCta": "Découvrir la collection",
+    "heroCta": "Voir la collection",
     "spreadEyebrow": "La collection",
     "spreadQuote": "Des vêtements qui retiennent la lumière.",
-    "spreadBody": "Lin lavé, laine brossée et soie brute — choisis pour leur tombé, et pour la façon dont la lumière de l’après-midi les traverse.",
+    "spreadBody": "Lin lavé et laine brossée, choisis pour leur tombé et pour la façon dont la lumière de l’après-midi les traverse.",
     "spreadCta": "Voir les nouveautés",
     "spreadCaptionLarge": "Tailleur en lin",
     "spreadCaptionSmall": "Études de lumière",
     "categoriesTitle": "Acheter par catégorie",
-    "statement": "Nous fabriquons moins, et nous fabriquons pour durer — des pièces choisies pour leur matière, leur coupe et la lumière qu’elles retiennent.",
+    "statement": "Nous fabriquons moins, et nous fabriquons pour durer. Chaque pièce commence par la matière.",
     "valuesTitle": "La maison",
     "values": {
       "fibresTitle": "Fibres naturelles",
-      "fibresBody": "Lin, laine, coton et soie, issus de filatures que nous connaissons par leur nom.",
+      "fibresBody": "Chaque fiche produit indique la fibre exacte et son entretien.",
       "runsTitle": "Petites séries",
       "runsBody": "Produites en quantités limitées pour éviter les surplus et le gaspillage.",
       "deliveryTitle": "Livré avec soin",
@@ -73,7 +73,7 @@
     "editTitle": "La sélection"
   },
   "footer": {
-    "tagline": "Essentiels modernes, coupés entre Casablanca et Paris.",
+    "tagline": "Vêtements en lin et en laine, dessinés à Casablanca.",
     "shop": "Boutique",
     "help": "Aide",
     "house": "La maison",
@@ -84,7 +84,7 @@
     "story": "Notre histoire",
     "materials": "Matières & entretien",
     "preferences": "Préférences",
-    "rights": "© {year} NOUR. Projet de portfolio — boutique fictive."
+    "rights": "© {year} NOUR. Projet de portfolio, boutique fictive."
   },
   "notFound": {
     "eyebrow": "Erreur 404",
@@ -208,7 +208,7 @@
   },
   "auth": {
     "signInTitle": "Connexion",
-    "signInIntro": "Suivez vos commandes, enregistrez vos adresses et retrouvez votre panier.",
+    "signInIntro": "Suivez vos commandes et retrouvez votre panier d’une visite à l’autre.",
     "signUpTitle": "Créer un compte",
     "signUpIntro": "Cela prend une minute. Votre panier actuel vous suit.",
     "name": "Nom complet",
@@ -425,7 +425,8 @@
     "errorRating": "Veuillez choisir une note.",
     "errorBody": "Veuillez écrire au moins 10 caractères.",
     "errorTitle": "Le titre ne peut dépasser 80 caractères.",
-    "errorGeneric": "Impossible d'envoyer votre avis. Veuillez réessayer."
+    "errorGeneric": "Impossible d'envoyer votre avis. Veuillez réessayer.",
+    "sampleNote": "Boutique de démonstration : les avis sont des exemples rédigés pour l’occasion, et les nouveaux restent dans votre navigateur."
   },
   "admin": {
     "title": "Back-office NOUR",

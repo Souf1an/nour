@@ -1,6 +1,6 @@
 # NOUR
 
-> Modern essentials cut between Casablanca and Paris: linen, wool and light.
+> Linen and wool clothing, designed in Casablanca.
 
 **Live demo: [nour-lovat.vercel.app](https://nour-lovat.vercel.app)**
 

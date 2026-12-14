@@ -1,6 +1,8 @@
 import { cacheLife } from "next/cache";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Wordmark } from "@/components/brand/logo";
+import { contactDetails } from "@/content/pages";
+import { isLocale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { CurrencySwitcherServer } from "./currency-switcher-server";
 import { LocaleSwitcher } from "./locale-switcher";
@@ -17,6 +19,8 @@ async function getYear() {
 export async function SiteFooter() {
   const t = await getTranslations();
   const year = await getYear();
+  const locale = await getLocale();
+  const place = isLocale(locale) ? locale : "en";
 
   const columns = [
     {
@@ -50,6 +54,25 @@ export async function SiteFooter() {
         <div className="md:col-span-4">
           <Wordmark />
           <p className="mt-5 max-w-xs text-sm text-muted-foreground">{t("footer.tagline")}</p>
+          <address className="mt-6 space-y-1 text-sm not-italic">
+            <span className="block text-muted-foreground">
+              {contactDetails.city[place]}, {contactDetails.country[place]}
+            </span>
+            <a
+              href={`mailto:${contactDetails.email}`}
+              className="block w-fit link-underline"
+              dir="ltr"
+            >
+              {contactDetails.email}
+            </a>
+            <a
+              href={`tel:${contactDetails.phone.replace(/\s/g, "")}`}
+              className="block w-fit link-underline"
+              dir="ltr"
+            >
+              {contactDetails.phone}
+            </a>
+          </address>
         </div>
         <nav
           aria-label={t("a11y.footerNav")}

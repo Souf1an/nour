@@ -1,6 +1,6 @@
 # NOUR — Project plan
 
-> _Modern essentials cut between Casablanca and Paris: linen, wool and light._
+> _Linen and wool clothing, designed in Casablanca._
 
 A portfolio-grade, trilingual (EN / FR / AR-RTL), multi-currency (MAD / EUR / USD) fashion store.
 This document records the agreed plan and the decisions behind it. It is updated as phases land.
@@ -17,7 +17,7 @@ backend (e.g. Supabase) can replace it without touching the UI. The README state
 | Brand            | **NOUR** (نور, "light")                                                                                                                              |
 | Logo             | Crescent of light: a ring with a lit crescent, used as the O of the wordmark and as the favicon                                                      |
 | Typography       | Bodoni Moda (display) + Inter Tight (UI/body); Arabic: Amiri (display) + IBM Plex Sans Arabic (UI/body)                                              |
-| Art direction    | Bold editorial: full-bleed photography, oversized didone headlines, asymmetric spreads, one ink band; warm bone/ink/clay palette                     |
+| Art direction    | Bold editorial: full-bleed photography, oversized didone headlines, asymmetric spreads, one ink band; near-white ground, ink type, one clay accent   |
 | Stack            | Next.js 16 (App Router, Cache Components) · TypeScript strict · Tailwind v4 + shadcn/ui (Base UI) · next-intl · Zod                                  |
 | Data layer       | **Mock API**: typed async services with simulated latency and errors. Catalogue = static typed data; user data = `localStorage`                      |
 | Persistence      | Per-browser `localStorage` (account, cart, wishlist, orders, reviews, admin edits), versioned, with a "Reset demo data" action                       |
