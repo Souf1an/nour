@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState, useTransition, type FormEvent } from "react";
+import { PrivacyNote } from "@/components/privacy-note";
 import { Button } from "@/components/ui/button";
 import { authActions, useStore } from "@/features/store/store";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -160,6 +161,7 @@ export function SignUpForm() {
       <Button type="submit" size="xl" className="w-full" disabled={pending}>
         {pending ? t("creating") : t("createAccount")}
       </Button>
+      <PrivacyNote className="text-xs leading-relaxed text-muted-foreground" />
       <p className="text-sm text-muted-foreground">
         {t("haveAccount")}{" "}
         <Link href="/sign-in" className="link-underline text-foreground">

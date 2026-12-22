@@ -8,5 +8,7 @@ export default defineConfig({
   test: {
     include: ["src/**/*.test.ts"],
     environment: "node",
+    // Password hashing is slow by design, and slower still on a busy machine.
+    testTimeout: 20_000,
   },
 });

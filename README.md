@@ -70,6 +70,8 @@ admin: they are static data rendered at build time.
   session on the server.
 - Same-origin checks on the API, and rate limits on sign-in, sign-up, checkout and sandbox creation.
 - Every query is scoped to the caller's store, and order numbers can't be probed.
+- A privacy page says what is stored. Customers can delete their account themselves (past orders are
+  kept without personal details), and guests' details are removed after 90 days.
 
 **Quality**
 

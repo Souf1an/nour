@@ -84,7 +84,8 @@
     "story": "Notre histoire",
     "materials": "Matières & entretien",
     "preferences": "Préférences",
-    "rights": "© {year} NOUR. Projet de portfolio — boutique fictive."
+    "rights": "© {year} NOUR. Projet de portfolio — boutique fictive.",
+    "privacy": "Confidentialité"
   },
   "notFound": {
     "eyebrow": "Erreur 404",
@@ -249,7 +250,7 @@
     "signingOut": "Déconnexion…",
     "profile": "Profil",
     "language": "Langue préférée",
-    "languageHint": "Utilisée pour les e-mails concernant vos commandes.",
+    "languageHint": "La boutique n’envoie pas encore d’e-mails. Le jour venu, ils seront dans cette langue.",
     "save": "Enregistrer",
     "saving": "Enregistrement…",
     "saved": "Enregistré.",
@@ -266,7 +267,18 @@
     "startShopping": "Découvrir la collection",
     "orderLabel": "Commande",
     "itemCount": "{count, plural, one {# article} other {# articles}}",
-    "backOffice": "Ouvrir le back-office"
+    "backOffice": "Ouvrir le back-office",
+    "delete": {
+      "title": "Supprimer mon compte",
+      "body": "Efface définitivement votre profil, vos adresses, votre panier, vos favoris et vos avis. Les commandes non expédiées sont annulées. <link>En savoir plus sur vos données</link>",
+      "start": "Supprimer mon compte",
+      "confirm": "Cette action est irréversible. Saisissez votre mot de passe pour confirmer.",
+      "password": "Votre mot de passe",
+      "yes": "Supprimer définitivement",
+      "deleting": "Suppression…",
+      "wrongPassword": "Ce n’est pas votre mot de passe. Veuillez réessayer.",
+      "error": "Impossible de supprimer le compte. Réessayez dans quelques minutes."
+    }
   },
   "orderStatus": {
     "pending": "En attente",
@@ -580,5 +592,10 @@
     "email": "E-mail",
     "phone": "Téléphone",
     "address": "Atelier"
+  },
+  "privacy": {
+    "contactTitle": "Questions",
+    "contactBody": "Posez-les sur la <link>page GitHub du projet</link>. Elle est publique : n’y mettez pas d’informations personnelles.",
+    "note": "Ceci est une boutique de démonstration : utilisez des informations fictives. <link>Ce que nous conservons</link>"
   }
 }

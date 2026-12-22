@@ -10,6 +10,10 @@ build whose simulated API lived in the browser (`localStorage`) behind typed ser
 implements the same contract on the server against Postgres; the UI barely changed. Payments are still
 simulated, by design.
 
+**Privacy (Phase 10):** a privacy page, account deletion, and an hourly clean-up triggered by visits.
+Deleting an account erases it, cancels orders that haven't shipped and strips personal details from the
+rest. Guests' details are removed after 90 days.
+
 ## Decisions
 
 | Topic            | Decision                                                                                                                                                     |

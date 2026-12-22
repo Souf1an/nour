@@ -10,9 +10,10 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { localeConfig, locales, type Locale } from "@/i18n/locales";
 import { isApiError } from "@/services";
 import { Field, invalidFields } from "@/components/form/field";
+import { DeleteAccount } from "./delete-account";
 
 /**
- * The signed-in area. User data lives in the browser, so the page is a static shell and
+ * The signed-in area. The page is a static shell and
  * this component fills it in (or sends guests to sign in) once the session is known.
  */
 export function AccountView() {
@@ -112,6 +113,7 @@ function SignedIn({ user }: { user: User }) {
             <ResetDemo />
           </section>
         )}
+        {!user.demo && user.role === "customer" && <DeleteAccount />}
       </div>
     </>
   );

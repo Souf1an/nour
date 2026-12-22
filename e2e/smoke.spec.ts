@@ -56,7 +56,10 @@ test.describe("storefront", () => {
     await expect(page.getByText(/NR-\d+/).first()).toBeVisible();
   });
 
-  test("an account's bag follows it to another browser", async ({ page, browser }) => {
+  test("an account's bag follows it to another browser, until it is deleted", async ({
+    page,
+    browser,
+  }) => {
     test.setTimeout(60_000);
     const email = `e2e-${Date.now()}@example.test`;
     const password = crypto.randomUUID();
@@ -86,6 +89,16 @@ test.describe("storefront", () => {
         .first(),
     ).toBeVisible();
     await other.close();
+
+    // Deleting the account needs the password, and ends the session.
+    await page.goto("/en/account");
+    await page.getByRole("button", { name: "Delete my account" }).click();
+    await page.getByLabel("Your password").fill("not-the-password");
+    await page.getByRole("button", { name: "Delete for good" }).click();
+    await expect(page.getByText("That isn’t your password.")).toBeVisible();
+    await page.getByLabel("Your password").fill(password);
+    await page.getByRole("button", { name: "Delete for good" }).click();
+    await expect(page).toHaveURL(/\/en\/sign-in/, { timeout: 15_000 });
   });
 
   test("unknown pages show the localized 404", async ({ page }) => {
@@ -115,6 +128,8 @@ test.describe("accessibility (axe, WCAG 2.1 AA)", () => {
     "/en/sign-in",
     "/en/help/shipping",
     "/en/about",
+    "/en/privacy",
+    "/ar/privacy",
   ]) {
     test(path, async ({ page }) => {
       await page.goto(path);

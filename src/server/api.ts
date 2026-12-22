@@ -33,9 +33,10 @@ import { hashPassword, verifyPassword } from "./auth";
 import { LIVE_STORE, type Caller, type Context } from "./context";
 import * as s from "./db/schema";
 import type { Database } from "./db/types";
+import { deleteAccount, restock } from "./privacy";
 import { limit } from "./rate-limit";
 import { DEMO_ACCOUNTS, DEMO_PASSWORD } from "./seed";
-import { createSandbox, deleteExpired, insertOrders } from "./stores";
+import { createSandbox, insertOrders } from "./stores";
 
 export const MAX_LINE_QUANTITY = 10;
 
@@ -309,7 +310,6 @@ export function createServerApi(ctx: Context): ServerApi {
     let storeId = await ctx.sandboxId();
     if (!storeId) {
       await limit(ctx, "sandbox", ctx.ip, { max: 30, minutes: 60 });
-      await deleteExpired(db, now());
       storeId = await createSandbox(db, now());
       ctx.rememberSandbox(storeId);
     }
@@ -395,6 +395,21 @@ export function createServerApi(ctx: Context): ServerApi {
         const user = await requireUser(ctx);
         const rows = await db.update(s.users).set(data).where(eq(s.users.id, user.id)).returning();
         return (await toUsers(db, rows))[0]!;
+      },
+
+      async deleteAccount(input) {
+        const password = parseInput(signInSchema.shape.password, input);
+        const user = await requireUser(ctx);
+        // Sandboxes are reset instead, and the store must not lose its admin by accident.
+        if (user.storeId !== LIVE_STORE || user.role === "admin") {
+          throw new ApiError("forbidden", "This account can't be deleted here");
+        }
+        await limit(ctx, "delete-account", user.id, { max: 10, minutes: 15 });
+        if (!(await verifyPassword(password, user.passwordHash))) {
+          throw new ApiError("unauthorized", "Wrong password");
+        }
+        await deleteAccount(db, user.id, user.storeId, now());
+        await ctx.endSession();
       },
 
       async saveAddress(input, options) {
@@ -791,17 +806,7 @@ export function createServerApi(ctx: Context): ServerApi {
           }
           // Cancelling releases the stock the order was holding.
           if (holdsStock(order.status) && !holdsStock(data.status)) {
-            const lines = await tx
-              .select({ variantId: s.orderLines.variantId, quantity: s.orderLines.quantity })
-              .from(s.orderLines)
-              .where(eq(s.orderLines.orderId, order.id))
-              .orderBy(asc(s.orderLines.variantId));
-            for (const line of lines) {
-              await tx
-                .update(s.stock)
-                .set({ quantity: sql`${s.stock.quantity} + ${line.quantity}` })
-                .where(and(eq(s.stock.storeId, storeId), eq(s.stock.variantId, line.variantId)));
-            }
+            await restock(tx, storeId, order.id);
           }
           await tx.update(s.orders).set({ status: data.status }).where(eq(s.orders.id, order.id));
           await tx

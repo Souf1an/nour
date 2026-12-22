@@ -31,6 +31,8 @@ export type AuthApi = {
   signInAsDemo(role: "customer" | "admin"): Promise<User>;
   signOut(): Promise<void>;
   updateProfile(input: ProfileInput): Promise<User>;
+  /** Permanent. Asks for the password again; not for admins or demo accounts. */
+  deleteAccount(password: string): Promise<void>;
   saveAddress(
     input: AddressInput & { id?: string },
     options?: { makeDefault?: boolean },

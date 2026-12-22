@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((p) => p.status === "active")
       .map((p) => ({ path: `/p/${p.slug}`, priority: 0.7, lastModified: p.createdAt })),
     { path: "/about", priority: 0.4 },
+    { path: "/privacy", priority: 0.2 },
     ...helpTopics.map((topic) => ({ path: `/help/${topic}`, priority: 0.3 })),
   ];
 

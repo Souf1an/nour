@@ -84,7 +84,8 @@
     "story": "Our story",
     "materials": "Materials & care",
     "preferences": "Preferences",
-    "rights": "© {year} NOUR. A portfolio project — not a real store."
+    "rights": "© {year} NOUR. A portfolio project — not a real store.",
+    "privacy": "Privacy"
   },
   "notFound": {
     "eyebrow": "Error 404",
@@ -249,7 +250,7 @@
     "signingOut": "Signing out…",
     "profile": "Profile",
     "language": "Preferred language",
-    "languageHint": "Used for emails about your orders.",
+    "languageHint": "The store doesn’t send emails yet. When it does, they’ll be in this language.",
     "save": "Save changes",
     "saving": "Saving…",
     "saved": "Saved.",
@@ -266,7 +267,18 @@
     "startShopping": "Start with the collection",
     "orderLabel": "Order",
     "itemCount": "{count, plural, one {# item} other {# items}}",
-    "backOffice": "Open the back office"
+    "backOffice": "Open the back office",
+    "delete": {
+      "title": "Delete my account",
+      "body": "Erases your profile, addresses, bag, wishlist and reviews for good. Orders that haven’t shipped are cancelled. <link>More about your data</link>",
+      "start": "Delete my account",
+      "confirm": "This can’t be undone. Enter your password to confirm.",
+      "password": "Your password",
+      "yes": "Delete for good",
+      "deleting": "Deleting…",
+      "wrongPassword": "That isn’t your password. Please try again.",
+      "error": "Couldn’t delete the account. Please try again in a few minutes."
+    }
   },
   "orderStatus": {
     "pending": "Pending",
@@ -580,5 +592,10 @@
     "email": "Email",
     "phone": "Phone",
     "address": "Studio"
+  },
+  "privacy": {
+    "contactTitle": "Questions",
+    "contactBody": "Ask on the <link>project’s GitHub page</link>. It is public, so please leave personal details out.",
+    "note": "This is a demo store: please use made-up details. <link>What we store</link>"
   }
 }

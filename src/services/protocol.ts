@@ -13,6 +13,7 @@ export const methods = {
   "auth.signInAsDemo": "write",
   "auth.signOut": "write",
   "auth.updateProfile": "write",
+  "auth.deleteAccount": "write",
   "auth.saveAddress": "write",
   "auth.deleteAddress": "write",
   "catalog.stock": "read",

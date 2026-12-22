@@ -1,10 +1,9 @@
 /** Creating stores: the permanent live one, and the demo sandboxes. */
 import { randomUUID } from "node:crypto";
-import { and, eq, lt, notExists } from "drizzle-orm";
 import { defaultExchangeRates, variantById } from "@/data";
 import type { Order } from "@/domain/types";
 import { createToken } from "./auth";
-import { GUEST_DAYS, LIVE_STORE, SANDBOX_DAYS } from "./context";
+import { LIVE_STORE, SANDBOX_DAYS } from "./context";
 import * as s from "./db/schema";
 import type { Database } from "./db/types";
 import { createSeed, FIRST_ORDER_NUMBER } from "./seed";
@@ -137,19 +136,4 @@ export async function createSandbox(db: Database, now: Date): Promise<string> {
     await tx.insert(s.exchangeRates).values(rateRows(storeId));
   });
   return storeId;
-}
-
-/** Housekeeping, run when a sandbox is created: drops everything past its date. */
-export async function deleteExpired(db: Database, now: Date) {
-  await db.delete(s.stores).where(and(eq(s.stores.kind, "sandbox"), lt(s.stores.expiresAt, now)));
-  await db.delete(s.sessions).where(lt(s.sessions.expiresAt, now));
-  await db.delete(s.rateLimits).where(lt(s.rateLimits.expiresAt, now));
-  await db
-    .delete(s.guests)
-    .where(
-      and(
-        lt(s.guests.createdAt, new Date(now.getTime() - GUEST_DAYS * DAY)),
-        notExists(db.select().from(s.orders).where(eq(s.orders.guestId, s.guests.id))),
-      ),
-    );
 }

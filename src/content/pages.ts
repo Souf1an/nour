@@ -431,3 +431,151 @@ export const aboutPage: Localized<InfoPage> = {
     ],
   },
 };
+
+/** Must match what the server really does: see src/server/privacy.ts and context.ts. */
+export const privacyPage: Localized<InfoPage> = {
+  en: {
+    title: "Privacy",
+    intro:
+      "NOUR is a portfolio project, not a real shop. It does keep what you type into it, so please use made-up details. This page says what is stored, for how long, and how to remove it.",
+    sections: [
+      {
+        heading: "What is stored",
+        paragraphs: [
+          "With an account: your name, email, preferred language, saved addresses, bag, wishlist, orders and reviews. Your password is stored only as a one-way hash, so nobody can read it.",
+          "As a guest: your bag, and the email, name, phone and address of any order you place.",
+          "Payments are simulated. Only the brand and last four digits of the test card are kept with the order.",
+        ],
+      },
+      {
+        heading: "What it is used for",
+        paragraphs: [
+          "Only to make the store work: keeping your bag, showing your orders and letting the store’s administrator manage them. Nothing is sold, no email is sent, and there is no advertising or analytics.",
+          "If you write a review, your name appears next to it once it is approved.",
+        ],
+      },
+      {
+        heading: "How long it is kept",
+        paragraphs: [
+          "Accounts are kept until you delete them. Guest bags and the personal details of guest orders are removed automatically after 90 days.",
+          "The demo accounts open a private copy of the store that is deleted after 24 hours.",
+        ],
+      },
+      {
+        heading: "Deleting your account",
+        paragraphs: [
+          "Sign in, open your account and choose “Delete my account”. Your profile, addresses, bag, wishlist and reviews are erased at once, and orders that haven’t shipped are cancelled.",
+          "Past orders stay in the store’s figures without your name, email, phone, address or card digits. Copies in database backups disappear within a day.",
+        ],
+      },
+      {
+        heading: "Cookies",
+        paragraphs: [
+          "Five cookies, all needed for features you use: one keeps you signed in (30 days), one remembers a guest’s bag and orders (90 days), one opens your demo copy (1 day), and two remember your currency and language (1 year).",
+        ],
+      },
+      {
+        heading: "Where it is stored",
+        paragraphs: [
+          "The site runs on Vercel and its database on Neon, both in Frankfurt, Germany. Like any web host, Vercel may briefly log technical details such as your IP address. To limit abuse, the store also keeps a scrambled form of it for about a day.",
+        ],
+      },
+    ],
+  },
+  fr: {
+    title: "Confidentialité",
+    intro:
+      "NOUR est un projet de portfolio, pas une vraie boutique. Le site conserve pourtant ce que vous y saisissez : utilisez donc des informations fictives. Cette page explique ce qui est enregistré, pendant combien de temps, et comment le supprimer.",
+    sections: [
+      {
+        heading: "Ce qui est enregistré",
+        paragraphs: [
+          "Avec un compte : votre nom, votre e-mail, votre langue, vos adresses, votre panier, vos favoris, vos commandes et vos avis. Votre mot de passe n’est conservé que sous forme d’empreinte irréversible : personne ne peut le lire.",
+          "En tant qu’invité : votre panier, ainsi que l’e-mail, le nom, le téléphone et l’adresse des commandes que vous passez.",
+          "Les paiements sont simulés. Seuls la marque et les quatre derniers chiffres de la carte de test sont conservés avec la commande.",
+        ],
+      },
+      {
+        heading: "À quoi cela sert",
+        paragraphs: [
+          "Uniquement à faire fonctionner la boutique : garder votre panier, afficher vos commandes et permettre à l’administrateur de les gérer. Rien n’est vendu, aucun e-mail n’est envoyé, et il n’y a ni publicité ni mesure d’audience.",
+          "Si vous écrivez un avis, votre nom apparaît à côté une fois l’avis approuvé.",
+        ],
+      },
+      {
+        heading: "Durée de conservation",
+        paragraphs: [
+          "Les comptes sont conservés jusqu’à ce que vous les supprimiez. Les paniers d’invités et les données personnelles de leurs commandes sont supprimés automatiquement après 90 jours.",
+          "Les comptes démo ouvrent une copie privée de la boutique, supprimée après 24 heures.",
+        ],
+      },
+      {
+        heading: "Supprimer votre compte",
+        paragraphs: [
+          "Connectez-vous, ouvrez votre compte et choisissez « Supprimer mon compte ». Votre profil, vos adresses, votre panier, vos favoris et vos avis sont effacés aussitôt, et les commandes non expédiées sont annulées.",
+          "Les commandes passées restent dans les chiffres de la boutique, sans votre nom, e-mail, téléphone, adresse ni chiffres de carte. Les copies présentes dans les sauvegardes disparaissent en moins d’un jour.",
+        ],
+      },
+      {
+        heading: "Cookies",
+        paragraphs: [
+          "Cinq cookies, tous nécessaires aux fonctions que vous utilisez : un pour rester connecté (30 jours), un pour le panier et les commandes d’un invité (90 jours), un pour votre copie de démonstration (1 jour), et deux pour votre devise et votre langue (1 an).",
+        ],
+      },
+      {
+        heading: "Lieu de stockage",
+        paragraphs: [
+          "Le site est hébergé par Vercel et sa base de données par Neon, tous deux à Francfort, en Allemagne. Comme tout hébergeur, Vercel peut consigner brièvement des données techniques telles que votre adresse IP. Pour limiter les abus, la boutique en garde aussi une forme brouillée pendant environ un jour.",
+        ],
+      },
+    ],
+  },
+  ar: {
+    title: "الخصوصية",
+    intro:
+      "نور مشروع لمعرض أعمال وليس متجرًا حقيقيًا، لكنه يحتفظ بما تكتبه فيه، لذا يُرجى استخدام بيانات وهمية. توضح هذه الصفحة ما يُحفظ، ومدة حفظه، وكيفية حذفه.",
+    sections: [
+      {
+        heading: "ما الذي يُحفظ",
+        paragraphs: [
+          "عند إنشاء حساب: اسمك وبريدك الإلكتروني ولغتك المفضلة وعناوينك وسلتك ومفضلتك وطلباتك وتقييماتك. تُحفظ كلمة المرور كبصمة مشفرة باتجاه واحد فقط، فلا يمكن لأحد قراءتها.",
+          "عند التسوق كزائر: سلتك، والبريد الإلكتروني والاسم والهاتف والعنوان في كل طلب تقدمه.",
+          "عمليات الدفع محاكاة. لا يُحفظ مع الطلب سوى نوع بطاقة الاختبار وآخر أربعة أرقام منها.",
+        ],
+      },
+      {
+        heading: "فيمَ تُستخدم",
+        paragraphs: [
+          "لتشغيل المتجر فقط: حفظ سلتك وعرض طلباتك وتمكين مدير المتجر من إدارتها. لا يُباع أي شيء، ولا تُرسل أي رسائل بريدية، ولا توجد إعلانات أو أدوات تحليل.",
+          "إذا كتبت تقييمًا، يظهر اسمك بجانبه بعد الموافقة عليه.",
+        ],
+      },
+      {
+        heading: "مدة الحفظ",
+        paragraphs: [
+          "تُحفظ الحسابات إلى أن تحذفها. أما سلال الزوار والبيانات الشخصية في طلباتهم فتُحذف تلقائيًا بعد 90 يومًا.",
+          "تفتح الحسابات التجريبية نسخة خاصة من المتجر تُحذف بعد 24 ساعة.",
+        ],
+      },
+      {
+        heading: "حذف حسابك",
+        paragraphs: [
+          "سجّل الدخول وافتح حسابك واختر «حذف حسابي». يُمحى ملفك وعناوينك وسلتك ومفضلتك وتقييماتك فورًا، وتُلغى الطلبات التي لم تُشحن بعد.",
+          "تبقى الطلبات السابقة ضمن أرقام المتجر دون اسمك أو بريدك أو هاتفك أو عنوانك أو أرقام بطاقتك. وتختفي النسخ الموجودة في النسخ الاحتياطية خلال يوم.",
+        ],
+      },
+      {
+        heading: "ملفات تعريف الارتباط",
+        paragraphs: [
+          "خمسة ملفات، كلها ضرورية للميزات التي تستخدمها: واحد يبقيك مسجلًا (30 يومًا)، وواحد يتذكر سلة الزائر وطلباته (90 يومًا)، وواحد يفتح نسختك التجريبية (يوم واحد)، واثنان يتذكران العملة واللغة (سنة واحدة).",
+        ],
+      },
+      {
+        heading: "مكان الحفظ",
+        paragraphs: [
+          "يستضيف Vercel الموقع وتستضيف Neon قاعدة بياناته، وكلاهما في فرانكفورت بألمانيا. وكأي مستضيف، قد يسجل Vercel مؤقتًا بيانات تقنية مثل عنوان IP. وللحد من إساءة الاستخدام، يحتفظ المتجر أيضًا بصيغة مموهة منه لمدة يوم تقريبًا.",
+        ],
+      },
+    ],
+  },
+};

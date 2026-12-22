@@ -40,6 +40,7 @@ export async function SiteFooter() {
       links: [
         { label: t("footer.story"), href: "/about" },
         { label: t("footer.materials"), href: "/help/materials" },
+        { label: t("footer.privacy"), href: "/privacy" },
       ],
     },
   ];

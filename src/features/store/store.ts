@@ -156,6 +156,10 @@ export const authActions = {
     set({ user });
     return user;
   },
+  async deleteAccount(password: string) {
+    await getApi().auth.deleteAccount(password);
+    await load();
+  },
   async resetDemo() {
     await getApi().demo.reset();
     await refreshPrices();

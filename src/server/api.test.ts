@@ -10,7 +10,8 @@ import { createServerApi } from "./api";
 import { createContext, type CookieJar } from "./context";
 import * as schema from "./db/schema";
 import { DEMO_ACCOUNTS, DEMO_PASSWORD } from "./seed";
-import { deleteExpired, ensureLiveStore } from "./stores";
+import { hourlyCleanUp, deleteExpired, REMOVED_EMAIL } from "./privacy";
+import { ensureLiveStore } from "./stores";
 
 // The real migrations and queries, on an in-process Postgres.
 const NOW = new Date("2026-12-05T12:00:00Z");
@@ -426,6 +427,97 @@ describe("demo sandboxes", () => {
       locale: "en",
     });
     await expectError(api.demo.reset(), "forbidden");
+  });
+});
+
+describe("personal data", () => {
+  const person = {
+    name: "Real Person",
+    email: "real@example.com",
+    password: "long-enough",
+    locale: "en" as const,
+  };
+  const checkout = {
+    email: person.email,
+    address,
+    currency: "MAD" as const,
+    locale: "en" as const,
+    payment: card,
+  };
+
+  it("deletes an account and everything personal in it", async () => {
+    await api.auth.signUp(person);
+    await api.auth.saveAddress(address);
+    await api.wishlist.toggle("leather-belt");
+    const before = await api.catalog.stock();
+    const variant = stocked(before, "leather-belt");
+    await api.cart.add(variant.id);
+    const open = await api.orders.place(checkout);
+    await api.reviews.submit({
+      productSlug: "leather-belt",
+      rating: 5,
+      body: "A belt I wear every single day.",
+      locale: "en",
+    });
+    await api.cart.add(variant.id);
+
+    await expectError(api.auth.deleteAccount("wrong-password"), "unauthorized");
+    expect(await api.auth.session()).not.toBeNull();
+
+    await api.auth.deleteAccount(person.password);
+    expect(await api.auth.session()).toBeNull();
+    for (const table of [
+      schema.users,
+      schema.addresses,
+      schema.sessions,
+      schema.wishlistItems,
+      schema.carts,
+    ]) {
+      expect(await db.select().from(table)).toEqual([]);
+    }
+    // The unshipped order is cancelled and restocked, and kept without its buyer.
+    const [order] = await db.select().from(schema.orders);
+    expect(order).toMatchObject({
+      number: open.number,
+      status: "cancelled",
+      total: open.total,
+      userId: null,
+      email: REMOVED_EMAIL,
+      card: { brand: "Visa", last4: "••••" },
+    });
+    expect(order!.address.country).toBe("MA");
+    expect(JSON.stringify(order)).not.toMatch(/Test Buyer|Rue de Test|600 000/);
+    expect((await api.catalog.stock())[variant.id]).toBe(before[variant.id]);
+    const reviews = await db.select().from(schema.reviews);
+    expect(reviews.some((r) => r.authorName === person.name)).toBe(false);
+    // The email is free again.
+    await api.auth.signUp(person);
+  });
+
+  it("protects admins and demo accounts from deletion", async () => {
+    await api.auth.signInAsDemo("customer");
+    await expectError(api.auth.deleteAccount(DEMO_PASSWORD), "forbidden");
+    const owner = browser();
+    await owner.auth.signUp(person);
+    await db.update(schema.users).set({ role: "admin" });
+    await expectError(owner.auth.deleteAccount(person.password), "forbidden");
+  });
+
+  it("removes guests' details after 90 days, but not customers'", async () => {
+    const customer = browser();
+    await customer.auth.signUp(person);
+    const variant = stocked(await api.catalog.stock(), "chunky-rib-sweater");
+    for (const buyer of [api, customer]) {
+      await buyer.cart.add(variant.id);
+      await buyer.orders.place(checkout);
+    }
+    const emails = async () => new Set((await db.select().from(schema.orders)).map((o) => o.email));
+
+    await deleteExpired(db, new Date(NOW.getTime() + 89 * 86_400_000));
+    expect(await emails()).toEqual(new Set([person.email]));
+    await hourlyCleanUp(db, new Date(NOW.getTime() + 91 * 86_400_000));
+    expect(await emails()).toEqual(new Set([person.email, REMOVED_EMAIL]));
+    expect(await db.select().from(schema.guests)).toEqual([]);
   });
 });
 

@@ -1,9 +1,11 @@
 import { revalidateTag } from "next/cache";
 import { cookies } from "next/headers";
+import { after } from "next/server";
 import { z } from "zod";
 import { createServerApi } from "@/server/api";
 import { createContext, type CookieJar } from "@/server/context";
 import { getDb } from "@/server/db/client";
+import { hourlyCleanUp } from "@/server/privacy";
 import { LIVE_RATES_TAG } from "@/server/rates";
 import { ApiError } from "@/services/errors";
 import {
@@ -80,6 +82,10 @@ export async function POST(request: Request) {
       ip: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown",
       onLiveRatesChanged: () => revalidateTag(LIVE_RATES_TAG, { expire: 0 }),
     }),
+  );
+  // After the response, so no visitor waits for it.
+  after(() =>
+    hourlyCleanUp(getDb()).catch((error) => console.error("The hourly clean-up failed", error)),
   );
   const results = await Promise.all(body.data.calls.map((call) => run(api, call)));
   return Response.json({ results }, { headers: { "cache-control": "no-store" } });

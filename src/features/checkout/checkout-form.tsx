@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition, type FormEvent } from "react";
 import { Field, invalidFields } from "@/components/form/field";
+import { PrivacyNote } from "@/components/privacy-note";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { shippingZones } from "@/data";
 import type { Address, User } from "@/domain/types";
@@ -510,6 +511,7 @@ function Checkout({
                 : t("pay", { amount: money(totals.total) })}
           </Button>
           <p className="mt-3 text-center text-xs text-muted-foreground">{t("simulated")}</p>
+          <PrivacyNote className="mt-2 text-center text-xs text-muted-foreground" />
         </div>
       </aside>
     </form>
