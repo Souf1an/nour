@@ -1,16 +1,55 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { PGlite } from "@electric-sql/pglite";
+import { sql } from "drizzle-orm";
+import { drizzle } from "drizzle-orm/pglite";
+import { migrate } from "drizzle-orm/pglite/migrator";
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { productBySlug } from "@/data";
-import type { Api } from "../contracts";
-import { isApiError, type ApiErrorCode } from "../errors";
-import { memoryDriver } from "../storage";
-import { createMockApi } from "./api";
+import type { ServerApi } from "@/services/contracts";
+import { isApiError, type ApiErrorCode } from "@/services/errors";
+import { createServerApi } from "./api";
+import { createContext, type CookieJar } from "./context";
+import * as schema from "./db/schema";
 import { DEMO_ACCOUNTS, DEMO_PASSWORD } from "./seed";
+import { deleteExpired, ensureLiveStore } from "./stores";
 
+// The real migrations and queries, on an in-process Postgres.
 const NOW = new Date("2026-12-05T12:00:00Z");
+const db = drizzle(new PGlite(), { schema });
 
-let api: Api;
-beforeEach(() => {
-  api = createMockApi({ driver: memoryDriver(), latency: [0, 0], now: () => NOW });
+function memoryJar(): CookieJar & { values: Map<string, string> } {
+  const values = new Map<string, string>();
+  return {
+    values,
+    get: (name) => values.get(name),
+    set: (name, value) => void values.set(name, value),
+    delete: (name) => void values.delete(name),
+  };
+}
+
+/** One browser: each call is a request of its own, sharing cookies. */
+function browser(jar: CookieJar = memoryJar(), now = NOW): ServerApi {
+  const request = () =>
+    createServerApi(createContext({ db, cookies: jar, ip: "203.0.113.1", now: () => now }));
+  return new Proxy({} as ServerApi, {
+    get: (_, group: keyof ServerApi) =>
+      new Proxy(
+        {},
+        {
+          get:
+            (_, name: string) =>
+            (...args: unknown[]) =>
+              (request()[group] as Record<string, (...a: unknown[]) => unknown>)[name]!(...args),
+        },
+      ),
+  });
+}
+
+let api: ServerApi;
+beforeAll(() => migrate(db, { migrationsFolder: "drizzle" }), 60_000);
+beforeEach(async () => {
+  await db.execute(sql`truncate stores, guests, rate_limits cascade`);
+  await ensureLiveStore(db, NOW);
+  api = browser();
 });
 
 async function expectError(promise: Promise<unknown>, code: ApiErrorCode) {
@@ -252,7 +291,7 @@ describe("checkout", () => {
     await api.auth.signInAsDemo("customer");
     const mine = await api.orders.listMine();
     expect(mine).toHaveLength(3);
-    expect(mine.every((o) => o.userId === DEMO_ACCOUNTS.customer.id)).toBe(true);
+    expect(mine.every((o) => o.email === DEMO_ACCOUNTS.customer.email)).toBe(true);
   });
 });
 
@@ -311,17 +350,128 @@ describe("exchange rates", () => {
   });
 });
 
-describe("persistence", () => {
-  it("survives a reload and can be reset", async () => {
-    const driver = memoryDriver();
-    const first = createMockApi({ driver, latency: [0, 0], now: () => NOW });
-    await first.auth.signInAsDemo("customer");
+describe("demo sandboxes", () => {
+  it("are private to each visitor and never touch the live store", async () => {
+    const variant = productBySlug.get("leather-belt")!.variants[0]!;
+    const liveStock = (await browser().catalog.stock())[variant.id];
 
-    const reloaded = createMockApi({ driver, latency: [0, 0], now: () => NOW });
-    expect(await reloaded.auth.session()).toMatchObject({ id: DEMO_ACCOUNTS.customer.id });
+    await api.auth.signInAsDemo("admin");
+    await api.admin.setStock(variant.id, 77);
+    await api.rates.update({ currency: "EUR", rate: 0.5, rounding: 100 });
 
-    await reloaded.resetDemo();
-    expect(await reloaded.auth.session()).toBeNull();
+    const other = browser();
+    expect((await other.catalog.stock())[variant.id]).toBe(liveStock);
+    expect((await other.rates.list()).find((r) => r.currency === "EUR")!.rate).not.toBe(0.5);
+    await other.auth.signInAsDemo("admin");
+    expect((await other.catalog.stock())[variant.id]).toBe(liveStock);
+  });
+
+  it("hide live customers and orders from the demo admin", async () => {
+    const shopper = browser();
+    await shopper.auth.signUp({
+      name: "Real Person",
+      email: "real@example.com",
+      password: "long-enough",
+      locale: "en",
+    });
+    const variant = stocked(await shopper.catalog.stock(), "leather-belt");
+    await shopper.cart.add(variant.id);
+    const order = await shopper.orders.place({
+      email: "real@example.com",
+      address,
+      currency: "MAD",
+      locale: "en",
+      payment: card,
+    });
+
+    await api.auth.signInAsDemo("admin");
+    expect((await api.admin.orders()).some((o) => o.id === order.id)).toBe(false);
+    expect((await api.admin.customers()).some((c) => c.email === "real@example.com")).toBe(false);
+  });
+
+  it("are shared by both demo accounts of a visitor, and can be reset", async () => {
+    await api.auth.signInAsDemo("customer");
+    const variant = stocked(await api.catalog.stock(), "leather-belt");
+    await api.cart.add(variant.id);
+    const order = await api.orders.place({
+      email: "a@example.com",
+      address,
+      currency: "MAD",
+      locale: "en",
+      payment: card,
+    });
+    await api.auth.signInAsDemo("admin");
+    expect((await api.admin.orders())[0]!.id).toBe(order.id);
+
+    await api.demo.reset();
+    expect(await api.auth.session()).toBeNull();
+    await api.auth.signInAsDemo("admin");
+    expect((await api.admin.orders()).some((o) => o.id === order.id)).toBe(false);
+  });
+
+  it("expire, and are then deleted", async () => {
+    const jar = memoryJar();
+    await browser(jar).auth.signInAsDemo("customer");
+    const later = new Date(NOW.getTime() + 25 * 3_600_000);
+    await deleteExpired(db, later);
+    expect(await browser(jar, later).auth.session()).toBeNull();
+    expect((await db.select().from(schema.stores)).map((store) => store.id)).toEqual(["live"]);
+  });
+
+  it("can't be reset from a live account", async () => {
+    await api.auth.signUp({
+      name: "Real Person",
+      email: "real@example.com",
+      password: "long-enough",
+      locale: "en",
+    });
+    await expectError(api.demo.reset(), "forbidden");
+  });
+});
+
+describe("security", () => {
+  it("stores neither passwords nor session tokens in the clear", async () => {
+    const jar = memoryJar();
+    await browser(jar).auth.signUp({
+      name: "New Person",
+      email: "new@example.com",
+      password: "long-enough",
+      locale: "en",
+    });
+    const [user] = await db.select().from(schema.users);
+    expect(user!.passwordHash).toMatch(/^scrypt\$/);
+    expect(user!.passwordHash).not.toContain("long-enough");
+    const [session] = await db.select().from(schema.sessions);
+    expect([...jar.values.values()]).not.toContain(session!.id);
+  });
+
+  it("limits repeated password guesses", async () => {
+    const guess = () => api.auth.signIn({ email: "someone@example.com", password: "nope" });
+    for (let i = 0; i < 10; i++) await expectError(guess(), "unauthorized");
+    await expectError(guess(), "rate_limited");
+  });
+
+  it("ends the session on the server at sign-out", async () => {
+    const jar = memoryJar();
+    await browser(jar).auth.signInAsDemo("customer");
+    const stolen = memoryJar();
+    for (const [name, value] of jar.values) stolen.values.set(name, value);
+    await browser(jar).auth.signOut();
+    expect(await browser(stolen).auth.session()).toBeNull();
+  });
+
+  it("keeps guests out of each other's orders", async () => {
+    const variant = stocked(await api.catalog.stock(), "leather-belt");
+    await api.cart.add(variant.id);
+    const order = await api.orders.place({
+      email: "a@example.com",
+      address,
+      currency: "MAD",
+      locale: "en",
+      payment: card,
+    });
+    expect((await api.orders.get(order.number)).id).toBe(order.id);
+    await expectError(browser().orders.get(order.number), "not_found");
   });
 });
 
@@ -334,6 +484,7 @@ describe("admin", () => {
   });
 
   it("moves orders along their lifecycle and restocks on cancel", async () => {
+    await api.auth.signInAsDemo("customer");
     const stock = await api.catalog.stock();
     const variant = stocked(stock, "leather-belt");
     await api.cart.add(variant.id, 2);

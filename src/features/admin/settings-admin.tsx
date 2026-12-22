@@ -5,7 +5,7 @@ import { useState, useTransition, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import type { ExchangeRate } from "@/domain/types";
 import { ResetDemo } from "@/features/auth/account-view";
-import { syncRates } from "@/features/currency/actions";
+import { refreshPrices } from "@/features/currency/actions";
 import { useStore } from "@/features/store/store";
 import { localeConfig, type Locale } from "@/i18n/locales";
 import { convert, formatMoney } from "@/lib/pricing";
@@ -20,10 +20,10 @@ const ROUNDING = [
   { value: 500, key: "five" },
 ] as const;
 
-/** Exchange rates (EUR/USD per dirham) and demo housekeeping. */
+/** Exchange rates (EUR/USD per dirham) and, in a sandbox, the demo reset. */
 export function SettingsAdmin() {
   const t = useTranslations("admin.settings");
-  const { rates } = useStore();
+  const { rates, user } = useStore();
   const editable = rates.filter((r) => r.currency !== "MAD");
 
   return (
@@ -37,23 +37,25 @@ export function SettingsAdmin() {
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("ratesBody")}</p>
           <div className="mt-6 space-y-4">
             {editable.map((rate) => (
-              <RateForm key={`${rate.currency}-${rate.updatedAt}`} rate={rate} all={rates} />
+              <RateForm key={`${rate.currency}-${rate.updatedAt}`} rate={rate} />
             ))}
           </div>
         </section>
-        <section aria-labelledby="demo-title" className="lg:col-span-5">
-          <h2 id="demo-title" className="text-display text-3xl">
-            {t("demo")}
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("demoBody")}</p>
-          <ResetDemo />
-        </section>
+        {user?.demo && (
+          <section aria-labelledby="demo-title" className="lg:col-span-5">
+            <h2 id="demo-title" className="text-display text-3xl">
+              {t("demo")}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("demoBody")}</p>
+            <ResetDemo />
+          </section>
+        )}
       </div>
     </>
   );
 }
 
-function RateForm({ rate, all }: { rate: ExchangeRate; all: ExchangeRate[] }) {
+function RateForm({ rate }: { rate: ExchangeRate }) {
   const t = useTranslations("admin.settings");
   const locale = useLocale() as Locale;
   const [value, setValue] = useState(String(rate.rate));
@@ -83,22 +85,12 @@ function RateForm({ rate, all }: { rate: ExchangeRate; all: ExchangeRate[] }) {
     }
     startTransition(async () => {
       try {
-        const saved = await getApi().rates.update({
+        await getApi().rates.update({
           currency: rate.currency,
           rate: parsed,
           rounding,
         });
-        // Mirror to the server so catalogue prices rendered there use the same rate.
-        await syncRates(
-          all
-            .filter((r) => r.currency !== "MAD")
-            .map((r) => (r.currency === saved.currency ? saved : r))
-            .map(({ currency, rate: value, rounding: step }) => ({
-              currency,
-              rate: value,
-              rounding: step,
-            })),
-        );
+        await refreshPrices();
         setStatus("saved");
       } catch {
         setStatus("error");

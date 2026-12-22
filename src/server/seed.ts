@@ -1,12 +1,12 @@
 /**
- * The demo world a first-time visitor lands in: two demo accounts, a dozen past
+ * The demo world inside every sandbox: two demo accounts, a dozen past
  * customers, ~45 orders over the last four months (so the admin dashboard has real
  * numbers), and reviews written only by customers who received the product.
  *
- * Deterministic (seeded random) except for dates, which are relative to the first visit
+ * Deterministic (seeded random) except for dates, which are relative to its creation
  * so the history always looks recent.
  */
-import { defaultExchangeRates, products, shippingZones, variantById, colorByCode } from "@/data";
+import { colorByCode, defaultExchangeRates, products, shippingZones, variantById } from "@/data";
 import type {
   Address,
   Currency,
@@ -16,15 +16,14 @@ import type {
   OrderStatus,
   PaymentMethod,
   Review,
+  User,
   Variant,
 } from "@/domain/types";
 import { computeTotals, unitPriceMad, zoneForCountry } from "@/lib/pricing";
 import { pick, randomInt, seededRandom } from "@/lib/random";
-import { DB_VERSION, type Db, type StoredUser } from "../db";
-import { hashPassword } from "../password";
 import { reviewCopy } from "./review-copy";
 
-/** Shared password for the demo accounts (shown on the sign-in page; demo data only). */
+/** Password of the demo accounts. Public on purpose: it only ever opens a private sandbox. */
 export const DEMO_PASSWORD = "nour-demo-2026";
 
 export const DEMO_ACCOUNTS = {
@@ -33,7 +32,7 @@ export const DEMO_ACCOUNTS = {
 } as const;
 
 const DAY = 86_400_000;
-const FIRST_ORDER_NUMBER = 10001;
+export const FIRST_ORDER_NUMBER = 10001;
 
 type ShippingAddress = Omit<Address, "id" | "label">;
 type Persona = { id: string; name: string; locale: Locale; address: ShippingAddress };
@@ -369,18 +368,24 @@ function buildReviews(orders: Order[], now: number, random: () => number): Revie
   return reviews;
 }
 
-// ── Database ───────────────────────────────────────────────────────────────
+// ── The whole seed ─────────────────────────────────────────────────────────
 
-export async function createSeedDb(now: Date = new Date()): Promise<Db> {
+export type Seed = {
+  users: User[];
+  wishlist: { userId: string; productSlug: string }[];
+  orders: Order[];
+  reviews: Review[];
+};
+
+export function createSeed(now: Date): Seed {
   const t = now.getTime();
   const random = seededRandom("nour-demo");
 
   const drafts = [...historicalDrafts(t, random), ...demoDrafts(t)].sort((a, b) => a.at - b.at);
   const orders = drafts.map((d, i) => buildOrder(d, FIRST_ORDER_NUMBER + i, t));
   const createdAt = new Date(t - 150 * DAY).toISOString();
-  const demoPassword = await hashPassword(DEMO_PASSWORD);
 
-  const users: StoredUser[] = [
+  const users: User[] = [
     {
       id: DEMO_ACCOUNTS.admin.id,
       email: DEMO_ACCOUNTS.admin.email,
@@ -390,7 +395,6 @@ export async function createSeedDb(now: Date = new Date()): Promise<Db> {
       createdAt,
       addresses: [],
       defaultAddressId: null,
-      password: demoPassword,
     },
     {
       id: demoCustomer.id,
@@ -401,10 +405,9 @@ export async function createSeedDb(now: Date = new Date()): Promise<Db> {
       createdAt,
       addresses: [{ id: "addr_demo_home", label: "Home", ...demoCustomer.address }],
       defaultAddressId: "addr_demo_home",
-      password: demoPassword,
     },
-    // Past customers: they exist for orders and reviews but can't sign in.
-    ...personas.map<StoredUser>((p) => ({
+    // Past customers: they exist for orders and reviews.
+    ...personas.map<User>((p) => ({
       id: p.id,
       email: emailFor(p.name),
       name: p.name,
@@ -413,22 +416,17 @@ export async function createSeedDb(now: Date = new Date()): Promise<Db> {
       createdAt,
       addresses: [{ id: `addr_${p.id}`, ...p.address }],
       defaultAddressId: `addr_${p.id}`,
-      password: null,
     })),
   ];
 
   return {
-    version: DB_VERSION,
-    seededAt: now.toISOString(),
     users,
-    sessionUserId: null,
-    carts: {},
-    wishlists: { [demoCustomer.id]: ["belted-wool-wrap-coat", "leather-shoulder-bag"] },
+    // Oldest first: the wishlist shows the latest addition on top.
+    wishlist: ["leather-shoulder-bag", "belted-wool-wrap-coat"].map((productSlug) => ({
+      userId: demoCustomer.id,
+      productSlug,
+    })),
     orders,
     reviews: buildReviews(orders, t, random),
-    stock: Object.fromEntries([...variantById.values()].map((v) => [v.id, v.stock])),
-    rates: structuredClone(defaultExchangeRates),
-    nextOrderNumber: FIRST_ORDER_NUMBER + orders.length,
-    guestOrders: [],
   };
 }

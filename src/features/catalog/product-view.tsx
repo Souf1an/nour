@@ -35,7 +35,7 @@ const readColorParam = () => new URLSearchParams(window.location.search).get("co
 /**
  * Product page body: gallery + purchase panel. Colour lives in the URL (?color=sand) so a
  * shared link opens the right colourway. Stock starts from the catalogue snapshot and is
- * refreshed from the API after hydration (orders placed in this browser reduce it).
+ * refreshed from the API after hydration (orders reduce it).
  * `header` and `details` are server-rendered slots (title, price, accordions).
  */
 export function ProductView({
@@ -48,7 +48,7 @@ export function ProductView({
   details: ReactNode;
 }) {
   const t = useTranslations("product");
-  // Live stock from the API once loaded (orders placed in this browser reduce it).
+  // Live stock from the API once loaded (orders reduce it).
   const { stock } = useStore();
   const stockFor = (color: string, size: string) => {
     const variant = data.variants.find((v) => v.color === color && v.size === size);

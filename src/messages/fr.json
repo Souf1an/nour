@@ -238,7 +238,7 @@
       "adminBody": "Nadia, avec accès au back-office"
     },
     "demoGo": "Entrer",
-    "demoNote": "Comptes, paniers et commandes sont stockés dans ce navigateur uniquement. Rien n'est envoyé."
+    "demoNote": "Les comptes démo ouvrent une copie privée de la boutique, supprimée après 24 heures. Personne d'autre ne voit ce que vous y faites."
   },
   "account": {
     "eyebrow": "Compte",
@@ -255,9 +255,9 @@
     "saved": "Enregistré.",
     "saveError": "Échec de l'enregistrement. Veuillez réessayer.",
     "demoData": "Données de démo",
-    "demoDataBody": "Cette boutique repose sur une API simulée : comptes, paniers et commandes sont conservés dans ce navigateur. La réinitialisation restaure les comptes, le stock et les commandes d'origine.",
+    "demoDataBody": "Vous êtes dans une copie privée de la boutique, supprimée après 24 heures. La réinitialisation la supprime tout de suite ; votre prochaine connexion démo repart d'une copie neuve.",
     "reset": "Réinitialiser la démo",
-    "resetConfirm": "Tout réinitialiser dans ce navigateur ? Vous serez déconnecté et votre panier sera vidé.",
+    "resetConfirm": "Supprimer cette copie de démonstration ? Vous serez déconnecté, et ses commandes, son panier et ses modifications seront perdus.",
     "resetYes": "Oui, réinitialiser",
     "resetting": "Réinitialisation…",
     "cancel": "Annuler",
@@ -356,7 +356,7 @@
     "thanks": "Merci, {name}.",
     "placedPaid": "Paiement reçu",
     "placedCod": "Commande confirmée",
-    "confirmation": "Votre commande est confirmée. Une confirmation serait envoyée à {email} ; sur cette boutique de démonstration, elle est enregistrée dans votre navigateur.",
+    "confirmation": "Votre commande est confirmée. Cette boutique de démonstration n'envoie pas d'e-mails : une vraie boutique écrirait à {email}.",
     "placedOn": "Passée le {date}.",
     "items": "Articles",
     "qty": "Qté {count}",
@@ -556,7 +556,7 @@
       "saved": "Enregistré. Les prix de la boutique utilisent désormais ce taux.",
       "error": "Saisissez un taux supérieur à 0.",
       "demo": "Données de démo",
-      "demoBody": "Tout dans cette boutique est stocké dans votre navigateur. Réinitialisez pour retrouver les commandes, stocks, avis et taux d'origine."
+      "demoBody": "Ce back-office utilise votre copie privée de la boutique, supprimée après 24 heures. Réinitialisez pour retrouver les commandes, stocks, avis et taux d'origine."
     }
   },
   "help": {

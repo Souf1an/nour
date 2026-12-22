@@ -1,7 +1,6 @@
 /**
- * The API contract. The UI depends only on these interfaces; `mock/api.ts` implements
- * them in the browser today, and a real backend (REST, tRPC, Supabase…) would implement
- * the same ones without the UI changing.
+ * The API contract, shared by both sides: `src/server/api.ts` implements it against the
+ * database, `http.ts` calls it from the browser, and the UI depends only on these types.
  */
 import type {
   Address,
@@ -28,7 +27,7 @@ export type AuthApi = {
   session(): Promise<User | null>;
   signUp(input: SignUpInput): Promise<User>;
   signIn(input: SignInInput): Promise<User>;
-  /** One-click sign-in for reviewers of the demo. */
+  /** One-click sign-in for reviewers of the demo, into a private sandbox of their own. */
   signInAsDemo(role: "customer" | "admin"): Promise<User>;
   signOut(): Promise<void>;
   updateProfile(input: ProfileInput): Promise<User>;
@@ -103,7 +102,8 @@ export type AdminApi = {
   customers(): Promise<User[]>;
 };
 
-export type Api = {
+/** What the server implements. */
+export type ServerApi = {
   auth: AuthApi;
   catalog: CatalogApi;
   cart: CartApi;
@@ -112,8 +112,13 @@ export type Api = {
   reviews: ReviewsApi;
   rates: RatesApi;
   admin: AdminApi;
-  /** Notified after every committed change (any tab). */
+  demo: {
+    /** Delete the visitor's demo sandbox and sign out; the next demo sign-in starts fresh. */
+    reset(): Promise<void>;
+  };
+};
+
+export type Api = ServerApi & {
+  /** Notified after every change made in this browser (any tab). */
   subscribe(listener: () => void): () => void;
-  /** Wipe this browser's demo data and start again from the seed. */
-  resetDemo(): Promise<void>;
 };

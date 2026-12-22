@@ -122,6 +122,8 @@ export type User = {
   createdAt: string;
   addresses: Address[];
   defaultAddressId: string | null;
+  /** Signed in to a demo sandbox: a private copy of the store that expires. */
+  demo?: boolean;
 };
 
 // ── Cart & orders ──────────────────────────────────────────────────────────
@@ -176,7 +178,8 @@ export type ReviewStatus = "pending" | "approved" | "rejected";
 export type Review = {
   id: string;
   productSlug: string;
-  userId: string;
+  /** Null for sample reviews, or once the account is gone. */
+  userId: string | null;
   authorName: string;
   rating: number;
   title?: string;

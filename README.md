@@ -11,19 +11,15 @@ translated back office.
 
 ## How it works, honestly
 
-NOUR is a **frontend build with a simulated API layer**. There is no database, auth service or payment
-provider:
-
-- the **catalogue** (24 products, their variants, images and copy in three languages) is static typed
-  data, rendered on the server for speed and SEO;
-- **accounts, bags, orders, reviews and admin edits** live in your browser (`localStorage`), behind a
-  mock API with Zod-validated inputs, typed errors and simulated latency;
-- **payments** are simulated and accept only Stripe's published test card numbers.
-
-The UI talks only to typed service interfaces (`src/services/contracts.ts`). A real backend (Supabase,
-a REST API…) can replace the mock by implementing those interfaces, without touching a component.
-Everything you do stays in your browser; "Reset demo data" in the account or admin settings restores
-the original state.
+- **Accounts, bags, orders, reviews, stock and exchange rates** live in a Postgres database
+  ([Neon](https://neon.com)), behind a typed API with server-side validation, sessions and role checks.
+- The **catalogue** (24 products, their variants, images and copy in three languages) is static typed
+  data, rendered on the server for speed and SEO.
+- **Payments are simulated** and accept only Stripe's published test card numbers. No email is sent.
+- **The demo accounts are sandboxed.** Entering one creates a private, pre-filled copy of the store for
+  that browser, deleted after 24 hours. The public demo admin therefore never sees, or changes,
+  anything belonging to the live store or to another visitor.
+- The live store opens with sample reviews; they are fictional, like the brand.
 
 ## Try it
 
@@ -48,12 +44,13 @@ Never enter a real card: anything other than a Stripe test number is refused.
 - Product pages: colour and size selection with live stock, gallery, size guide, related pieces.
 - Bag drawer and page with optimistic updates; the guest bag merges into the account on sign-in.
 - Checkout with saved addresses, zone-based delivery (Morocco / international, free over a threshold),
-  simulated card payment or cash on delivery, and server-style totals recomputed from catalogue prices.
+  simulated card payment or cash on delivery. The server recomputes totals from catalogue prices and
+  takes stock in one transaction, so two shoppers can't buy the same last piece.
 - Order confirmation and history with a status timeline.
 - Wishlist, and reviews that only customers who received the product can write (moderated).
 - Help pages (shipping, returns, size guide, materials, contact) and the brand story.
 
-**Back office** (`/[locale]/admin`, demo admin only)
+**Back office** (`/[locale]/admin`, admins only)
 
 - Dashboard: 30-day revenue, orders, average order and customers versus the previous 30 days, a daily
   revenue chart (hover for details, or view it as a table), best sellers and latest orders.
@@ -66,6 +63,13 @@ Never enter a real card: anything other than a Stripe test number is refused.
 
 Product copy, photography and prices are published with the catalogue and are not editable in the
 admin: they are static data rendered at build time.
+
+**Security**
+
+- Passwords hashed with scrypt; session tokens random, `httpOnly` and stored hashed; sign-out ends the
+  session on the server.
+- Same-origin checks on the API, and rate limits on sign-in, sign-up, checkout and sandbox creation.
+- Every query is scoped to the caller's store, and order numbers can't be probed.
 
 **Quality**
 
@@ -83,32 +87,35 @@ admin: they are static data rendered at build time.
 ## Stack
 
 Next.js 16 (App Router, Cache Components, React Compiler) · React 19 · TypeScript (strict) ·
-Tailwind CSS v4 + shadcn/ui (Base UI) · next-intl · Zod · Vitest · Playwright + axe
+Tailwind CSS v4 + shadcn/ui (Base UI) · Postgres (Neon) + Drizzle ORM · next-intl · Zod ·
+Vitest + PGlite · Playwright + axe
 
 ## Architecture
 
 ```
 Browser ──► Next.js
              ├─ proxy.ts             locale negotiation
-             ├─ Server Components    catalogue, info pages, metadata, JSON-LD (static data)
+             ├─ Server Components    catalogue, info pages, metadata, JSON-LD (static data),
+             │                       prices at the current exchange rates
              └─ Client components    user state via the store (useSyncExternalStore)
                    │
                    ▼
-             src/services/contracts.ts   typed API: catalog · auth · cart · wishlist · orders
-                   │                     reviews · rates · admin
+             src/services/http.ts        batches reads into one request, queues changes
+                   │  POST /api/store
                    ▼
-             src/services/mock/          Zod-validated, simulated latency and errors,
-                                         totals recomputed from catalogue prices,
-                                         role checks on every admin call
+             src/server/api.ts           Zod validation, sessions, role checks, transactions
+                   │                     (implements src/services/contracts.ts)
                    ▼
-             localStorage "database"     versioned, seeded with 120 days of orders and reviews
+             Postgres (Drizzle)          one live store + one sandbox per demo visitor
 ```
 
 | Folder         | Contents                                                                 |
 | -------------- | ------------------------------------------------------------------------ |
 | `src/app`      | Routes (`[locale]/…`), sitemap, robots                                   |
 | `src/features` | UI by feature: catalog, cart, checkout, orders, reviews, wishlist, admin |
-| `src/services` | API contracts, Zod schemas, the mock implementation and its seed         |
+| `src/services` | API contract, Zod schemas and the browser client                         |
+| `src/server`   | API implementation, database schema, sessions, sandboxes and their seed  |
+| `drizzle`      | SQL migrations                                                           |
 | `src/domain`   | Shared types and the order-status lifecycle                              |
 | `src/data`     | The catalogue                                                            |
 | `src/content`  | Long-form copy (help pages, story) and the size guide                    |
@@ -120,32 +127,39 @@ More on the decisions behind it in [docs/PLAN.md](docs/PLAN.md).
 
 ## Getting started
 
-Requirements: Node.js 20.9+ and pnpm (`npm i -g pnpm`). No API keys or environment variables are
-needed.
+Requirements: Node.js 22+, pnpm (`npm i -g pnpm`) and a Postgres database: a free Neon project, or
+`docker run -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=nour -p 5432:5432 postgres:17`.
 
 ```bash
 pnpm install
+cp .env.example .env.local   # then set DATABASE_URL
+pnpm db:migrate              # creates the tables and the live store
 pnpm dev        # http://localhost:3000
 ```
 
-| Script           | Purpose                                                                  |
-| ---------------- | ------------------------------------------------------------------------ |
-| `pnpm dev`       | Start the dev server                                                     |
-| `pnpm build`     | Production build                                                         |
-| `pnpm test`      | Unit tests: pricing, catalogue queries, mock API, order lifecycle, stats |
-| `pnpm test:e2e`  | Builds, starts on port 3100 and runs the Playwright smoke and axe tests  |
-| `pnpm lint`      | ESLint (includes the RTL logical-properties rule)                        |
-| `pnpm typecheck` | Generate route types and run `tsc`                                       |
-| `pnpm format`    | Prettier (with Tailwind class sorting)                                   |
+| Script                       | Purpose                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| `pnpm dev`                   | Start the dev server                                                      |
+| `pnpm build`                 | Production build                                                          |
+| `pnpm test`                  | Unit tests: pricing, catalogue queries, API, order lifecycle, stats       |
+| `pnpm test:e2e`              | Builds, starts on port 3100 and runs the Playwright smoke and axe tests   |
+| `pnpm db:generate`           | Write a SQL migration after editing `src/server/db/schema.ts`             |
+| `pnpm db:migrate`            | Apply migrations; adds stock rows for new variants, never overwrites data |
+| `pnpm db:make-admin <email>` | Give an existing account access to the live back office                   |
+| `pnpm lint`                  | ESLint (includes the RTL logical-properties rule)                         |
+| `pnpm typecheck`             | Generate route types and run `tsc`                                        |
+| `pnpm format`                | Prettier (with Tailwind class sorting)                                    |
 
-The end-to-end tests drive your installed Google Chrome. Without Chrome (or on CI), run
+The API tests run the real migrations and queries on an in-process Postgres (PGlite), so they need no
+database. The end-to-end tests use the one in `DATABASE_URL`; never point them at production. They drive your installed Google Chrome. Without Chrome (or on CI), run
 `pnpm exec playwright install chromium` once and set `PW_BUNDLED=1`. To test a running server instead,
 set `E2E_BASE_URL`, e.g. `E2E_BASE_URL=http://localhost:3000 pnpm test:e2e`.
 
 ### Deploying
 
 Any Node host that runs Next.js works; on Vercel, import the repository with the default settings.
-Set `NEXT_PUBLIC_SITE_URL` to the public URL so canonical links, Open Graph and the sitemap use it.
+Set `DATABASE_URL` for production (each deployment applies pending migrations before building), and
+`NEXT_PUBLIC_SITE_URL` to the public URL so canonical links, Open Graph and the sitemap use it.
 
 ## Credits
 

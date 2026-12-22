@@ -1,25 +1,20 @@
 /**
- * The app's API client. Today it's the in-browser mock; pointing this at a real backend
- * means providing another implementation of `Api` here. Client-side only: user data
- * lives in the visitor's browser.
+ * The app's API client. Browser-only: Server Components read the catalogue directly, and
+ * anything personal is loaded after hydration.
  */
 import type { Api } from "./contracts";
-import { createMockApi } from "./mock/api";
-import { browserDriver } from "./storage";
+import { createHttpApi } from "./http";
 
 let instance: Api | null = null;
 
 export function getApi(): Api {
-  if (typeof window === "undefined") {
-    throw new Error("getApi() is browser-only: user data lives in the visitor's browser.");
-  }
-  instance ??= createMockApi({ driver: browserDriver() });
+  if (typeof window === "undefined") throw new Error("getApi() is browser-only");
+  instance ??= createHttpApi();
   return instance;
 }
 
 export type * from "./contracts";
 export { ApiError, isApiError, type ApiErrorCode } from "./errors";
-export { DEMO_ACCOUNTS, DEMO_PASSWORD } from "./mock/seed";
 export type {
   AddressInput,
   CheckoutInput,

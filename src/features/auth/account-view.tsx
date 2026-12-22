@@ -101,13 +101,17 @@ function SignedIn({ user }: { user: User }) {
           <ProfileForm key={user.id} user={user} />
         </section>
 
-        <section aria-labelledby="demo-title" className="lg:col-span-5">
-          <h2 id="demo-title" className="text-display text-3xl">
-            {t("demoData")}
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t("demoDataBody")}</p>
-          <ResetDemo />
-        </section>
+        {user.demo && (
+          <section aria-labelledby="demo-title" className="lg:col-span-5">
+            <h2 id="demo-title" className="text-display text-3xl">
+              {t("demoData")}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              {t("demoDataBody")}
+            </p>
+            <ResetDemo />
+          </section>
+        )}
       </div>
     </>
   );

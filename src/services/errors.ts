@@ -8,6 +8,7 @@ export type ApiErrorCode =
   | "forbidden"
   | "not_found"
   | "conflict"
+  | "rate_limited"
   | "cart_empty"
   | "out_of_stock"
   | "payment_declined"

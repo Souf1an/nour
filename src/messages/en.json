@@ -238,7 +238,7 @@
       "adminBody": "Nadia, with access to the back office"
     },
     "demoGo": "Enter",
-    "demoNote": "Accounts, bags and orders are stored in this browser only. Nothing is sent anywhere."
+    "demoNote": "Demo accounts open a private copy of the store, deleted after 24 hours. Nobody else sees what you do in it."
   },
   "account": {
     "eyebrow": "Account",
@@ -255,9 +255,9 @@
     "saved": "Saved.",
     "saveError": "Couldn't save. Please try again.",
     "demoData": "Demo data",
-    "demoDataBody": "This store runs on a simulated API: accounts, bags and orders live in this browser. Resetting restores the original demo accounts, stock and orders.",
+    "demoDataBody": "You're in a private copy of the store, deleted after 24 hours. Resetting deletes it now; your next demo sign-in starts from a fresh one.",
     "reset": "Reset demo data",
-    "resetConfirm": "Reset everything stored in this browser? You'll be signed out and your bag will be emptied.",
+    "resetConfirm": "Delete this demo copy? You'll be signed out and its orders, bag and changes will be gone.",
     "resetYes": "Yes, reset",
     "resetting": "Resetting…",
     "cancel": "Cancel",
@@ -356,7 +356,7 @@
     "thanks": "Thank you, {name}.",
     "placedPaid": "Payment received",
     "placedCod": "Order confirmed",
-    "confirmation": "Your order is confirmed. A confirmation would be sent to {email}; on this demo store, it's saved in your browser instead.",
+    "confirmation": "Your order is confirmed. This demo store doesn't send emails: a real one would write to {email}.",
     "placedOn": "Placed on {date}.",
     "items": "Items",
     "qty": "Qty {count}",
@@ -556,7 +556,7 @@
       "saved": "Saved. Prices across the store now use this rate.",
       "error": "Enter a rate above 0.",
       "demo": "Demo data",
-      "demoBody": "Everything in this store lives in your browser. Reset to restore the original orders, stock, reviews and rates."
+      "demoBody": "This back office runs on your private copy of the store, deleted after 24 hours. Reset to restore the original orders, stock, reviews and rates."
     }
   },
   "help": {

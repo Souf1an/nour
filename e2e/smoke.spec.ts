@@ -56,6 +56,38 @@ test.describe("storefront", () => {
     await expect(page.getByText(/NR-\d+/).first()).toBeVisible();
   });
 
+  test("an account's bag follows it to another browser", async ({ page, browser }) => {
+    test.setTimeout(60_000);
+    const email = `e2e-${Date.now()}@example.test`;
+    const password = crypto.randomUUID();
+    await page.goto("/en/sign-up");
+    await page.getByLabel("Full name").fill("Test Shopper");
+    await page.getByLabel("Email").fill(email);
+    await page.getByLabel("Password").fill(password);
+    await page.getByRole("button", { name: "Create an account" }).click();
+    await expect(page).toHaveURL(/\/en\/account/, { timeout: 15_000 });
+
+    await page.goto("/en/p/leather-belt"); // one size: nothing to pick
+    await page.getByRole("button", { name: "Add to bag" }).click();
+    await expect(page.getByRole("dialog").getByRole("listitem")).toHaveCount(1);
+
+    const other = await browser.newContext();
+    const elsewhere = await other.newPage();
+    await elsewhere.goto("/en/sign-in");
+    await elsewhere.getByLabel("Email").fill(email);
+    await elsewhere.getByLabel("Password").fill(password);
+    await elsewhere.getByRole("button", { name: "Sign in", exact: true }).click();
+    await expect(elsewhere).toHaveURL(/\/en\/account/, { timeout: 15_000 });
+    await elsewhere.goto("/en/cart");
+    await expect(
+      elsewhere
+        .getByRole("main")
+        .getByText(/leather belt/i)
+        .first(),
+    ).toBeVisible();
+    await other.close();
+  });
+
   test("unknown pages show the localized 404", async ({ page }) => {
     await page.goto("/fr/nothing-here");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

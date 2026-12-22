@@ -1,9 +1,10 @@
 "use server";
 
+import { updateTag } from "next/cache";
 import { cookies } from "next/headers";
 import { z } from "zod";
 import { CURRENCY_COOKIE, currencies } from "@/lib/currency";
-import { RATES_COOKIE, ratesCookieSchema } from "./rates-cookie";
+import { LIVE_RATES_TAG } from "@/server/rates";
 
 const schema = z.enum(currencies);
 
@@ -19,18 +20,10 @@ export async function setCurrency(input: unknown) {
   });
 }
 
-/** Mirror the admin's exchange rates into a cookie (see rates-cookie.ts); null clears it. */
-export async function syncRates(input: unknown) {
-  const jar = await cookies();
-  if (input === null) {
-    jar.delete(RATES_COOKIE);
-    return;
-  }
-  const rates = ratesCookieSchema.parse(input);
-  jar.set(RATES_COOKIE, JSON.stringify(rates), {
-    path: "/",
-    maxAge: 60 * 60 * 24 * 365,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-  });
+/**
+ * Re-render server-rendered prices after the exchange rates they use changed: an admin edited
+ * them, or the visitor entered or left a demo sandbox. Also drops prefetched pages.
+ */
+export async function refreshPrices() {
+  updateTag(LIVE_RATES_TAG);
 }

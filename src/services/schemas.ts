@@ -1,7 +1,4 @@
-/**
- * Input validation for every API call. The same schemas will back the forms (client-side
- * hints) and the services (the authority), exactly as they would with a real server.
- */
+/** Input validation for every API call. The server is the authority. */
 import { z } from "zod";
 import { locales } from "@/i18n/locales";
 import { currencies } from "@/lib/currency";
@@ -100,6 +97,11 @@ export const moderationSchema = z.object({
   id: z.string().min(1),
   status: z.enum(["approved", "rejected"]),
 });
+
+/** Ids, slugs and order numbers. */
+export const keySchema = z.string().min(1).max(200);
+
+export const demoRoleSchema = z.enum(["customer", "admin"]);
 
 export type SignUpInput = z.input<typeof signUpSchema>;
 export type SignInInput = z.input<typeof signInSchema>;

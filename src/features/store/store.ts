@@ -3,8 +3,8 @@
 /**
  * Client-side app state shared by the header, cart drawer, product page and account pages:
  * the signed-in user, the cart, live stock and exchange rates. It is a thin cache over the
- * API: every change goes through `getApi()` and the cache reloads whenever the API commits
- * (in this tab or another one), so components never touch storage directly.
+ * API: every change goes through `getApi()` and the cache reloads after each one (in this tab
+ * or another one).
  *
  * Read it with `useStore()` (a `useSyncExternalStore` hook): on the server and during
  * hydration it returns the empty initial state, so the static shell always matches.
@@ -12,7 +12,7 @@
 import { useSyncExternalStore } from "react";
 import { defaultExchangeRates } from "@/data";
 import type { CartLine, ExchangeRate, User } from "@/domain/types";
-import { syncRates } from "@/features/currency/actions";
+import { refreshPrices } from "@/features/currency/actions";
 import {
   getApi,
   type ProfileInput,
@@ -62,14 +62,14 @@ async function load() {
   const id = ++loadId;
   const api = getApi();
   try {
-    const [user, cart, stock, rates, ratings] = await Promise.all([
+    const [user, cart, stock, rates, ratings, wishlist] = await Promise.all([
       api.auth.session(),
       api.cart.get(),
       api.catalog.stock(),
       api.rates.list(),
       api.reviews.summaries(),
+      api.wishlist.list().catch(() => []), // guests have none
     ]);
-    const wishlist = user ? await api.wishlist.list() : [];
     if (id === loadId) set({ ready: true, user, cart, stock, rates, ratings, wishlist });
   } catch {
     if (id === loadId) set({ ready: true });
@@ -141,11 +141,14 @@ export const authActions = {
   },
   async signInAsDemo(role: "customer" | "admin") {
     const user = await getApi().auth.signInAsDemo(role);
+    await refreshPrices(); // the sandbox has its own exchange rates
     await load();
     return user;
   },
   async signOut() {
+    const wasDemo = state.user?.demo;
     await getApi().auth.signOut();
+    if (wasDemo) await refreshPrices();
     await load();
   },
   async updateProfile(input: ProfileInput) {
@@ -154,8 +157,8 @@ export const authActions = {
     return user;
   },
   async resetDemo() {
-    await getApi().resetDemo();
-    await syncRates(null); // back to the default rates on the server too
+    await getApi().demo.reset();
+    await refreshPrices();
     await load();
   },
 };
